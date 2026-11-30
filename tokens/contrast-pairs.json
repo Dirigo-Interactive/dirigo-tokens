@@ -1,0 +1,339 @@
+{
+  "$description": "Contrast pairs checked by scripts/check-contrast.mjs. kind=text needs 4.5:1 (7:1 in high-contrast); kind=ui needs 3:1 (4.5:1 in high-contrast).",
+  "pairs": [
+    {
+      "fg": "text.default",
+      "bg": "bg.canvas",
+      "kind": "text"
+    },
+    {
+      "fg": "text.default",
+      "bg": "bg.surface",
+      "kind": "text"
+    },
+    {
+      "fg": "text.default",
+      "bg": "bg.subtle",
+      "kind": "text"
+    },
+    {
+      "fg": "text.default",
+      "bg": "bg.sunken",
+      "kind": "text"
+    },
+    {
+      "fg": "text.muted",
+      "bg": "bg.canvas",
+      "kind": "text"
+    },
+    {
+      "fg": "text.muted",
+      "bg": "bg.surface",
+      "kind": "text"
+    },
+    {
+      "fg": "text.muted",
+      "bg": "bg.subtle",
+      "kind": "text"
+    },
+    {
+      "fg": "text.muted",
+      "bg": "bg.sunken",
+      "kind": "text"
+    },
+    {
+      "fg": "text.link",
+      "bg": "bg.canvas",
+      "kind": "text"
+    },
+    {
+      "fg": "text.brand",
+      "bg": "bg.canvas",
+      "kind": "text"
+    },
+    {
+      "fg": "text.default",
+      "bg": "accent.subtle",
+      "kind": "text"
+    },
+    {
+      "fg": "text.link",
+      "bg": "bg.surface",
+      "kind": "text"
+    },
+    {
+      "fg": "text.brand",
+      "bg": "bg.surface",
+      "kind": "text"
+    },
+    {
+      "fg": "text.link",
+      "bg": "bg.subtle",
+      "kind": "text"
+    },
+    {
+      "fg": "text.brand",
+      "bg": "bg.subtle",
+      "kind": "text"
+    },
+    {
+      "fg": "text.default",
+      "bg": "accent.subtleHover",
+      "kind": "text"
+    },
+    {
+      "fg": "text.default",
+      "bg": "bg.warm",
+      "kind": "text"
+    },
+    {
+      "fg": "text.brand",
+      "bg": "bg.warm",
+      "kind": "text"
+    },
+    {
+      "fg": "text.onBrand",
+      "bg": "bg.brand",
+      "kind": "text"
+    },
+    {
+      "fg": "text.onAccent",
+      "bg": "accent.default",
+      "kind": "text"
+    },
+    {
+      "fg": "text.onAccent",
+      "bg": "accent.hover",
+      "kind": "text"
+    },
+    {
+      "fg": "text.onAccent",
+      "bg": "accent.pressed",
+      "kind": "text"
+    },
+    {
+      "fg": "accent.text",
+      "bg": "accent.subtle",
+      "kind": "text"
+    },
+    {
+      "fg": "text.inverse",
+      "bg": "bg.inverse",
+      "kind": "text"
+    },
+    {
+      "fg": "text.linkHover",
+      "bg": "bg.canvas",
+      "kind": "text"
+    },
+    {
+      "fg": "success.fg",
+      "bg": "success.bg",
+      "kind": "text"
+    },
+    {
+      "fg": "success.fg",
+      "bg": "bg.canvas",
+      "kind": "text"
+    },
+    {
+      "fg": "success.fg",
+      "bg": "bg.surface",
+      "kind": "text"
+    },
+    {
+      "fg": "success.onSolid",
+      "bg": "success.solid",
+      "kind": "text"
+    },
+    {
+      "fg": "success.border",
+      "bg": "success.bg",
+      "kind": "ui"
+    },
+    {
+      "fg": "success.border",
+      "bg": "bg.canvas",
+      "kind": "ui"
+    },
+    {
+      "fg": "warning.fg",
+      "bg": "warning.bg",
+      "kind": "text"
+    },
+    {
+      "fg": "warning.fg",
+      "bg": "bg.canvas",
+      "kind": "text"
+    },
+    {
+      "fg": "warning.fg",
+      "bg": "bg.surface",
+      "kind": "text"
+    },
+    {
+      "fg": "warning.onSolid",
+      "bg": "warning.solid",
+      "kind": "text"
+    },
+    {
+      "fg": "warning.border",
+      "bg": "warning.bg",
+      "kind": "ui"
+    },
+    {
+      "fg": "warning.border",
+      "bg": "bg.canvas",
+      "kind": "ui"
+    },
+    {
+      "fg": "danger.fg",
+      "bg": "danger.bg",
+      "kind": "text"
+    },
+    {
+      "fg": "danger.fg",
+      "bg": "bg.canvas",
+      "kind": "text"
+    },
+    {
+      "fg": "danger.fg",
+      "bg": "bg.surface",
+      "kind": "text"
+    },
+    {
+      "fg": "danger.onSolid",
+      "bg": "danger.solid",
+      "kind": "text"
+    },
+    {
+      "fg": "danger.border",
+      "bg": "danger.bg",
+      "kind": "ui"
+    },
+    {
+      "fg": "danger.border",
+      "bg": "bg.canvas",
+      "kind": "ui"
+    },
+    {
+      "fg": "info.fg",
+      "bg": "info.bg",
+      "kind": "text"
+    },
+    {
+      "fg": "info.fg",
+      "bg": "bg.canvas",
+      "kind": "text"
+    },
+    {
+      "fg": "info.fg",
+      "bg": "bg.surface",
+      "kind": "text"
+    },
+    {
+      "fg": "info.onSolid",
+      "bg": "info.solid",
+      "kind": "text"
+    },
+    {
+      "fg": "info.border",
+      "bg": "info.bg",
+      "kind": "ui"
+    },
+    {
+      "fg": "info.border",
+      "bg": "bg.canvas",
+      "kind": "ui"
+    },
+    {
+      "fg": "danger.onSolid",
+      "bg": "danger.solidHover",
+      "kind": "text"
+    },
+    {
+      "fg": "danger.solid",
+      "bg": "bg.canvas",
+      "kind": "ui"
+    },
+    {
+      "fg": "border.default",
+      "bg": "bg.canvas",
+      "kind": "ui"
+    },
+    {
+      "fg": "focus.ring",
+      "bg": "bg.canvas",
+      "kind": "ui"
+    },
+    {
+      "fg": "border.default",
+      "bg": "bg.surface",
+      "kind": "ui"
+    },
+    {
+      "fg": "focus.ring",
+      "bg": "bg.surface",
+      "kind": "ui"
+    },
+    {
+      "fg": "border.default",
+      "bg": "bg.subtle",
+      "kind": "ui"
+    },
+    {
+      "fg": "focus.ring",
+      "bg": "bg.subtle",
+      "kind": "ui"
+    },
+    {
+      "fg": "border.default",
+      "bg": "bg.sunken",
+      "kind": "ui"
+    },
+    {
+      "fg": "focus.ring",
+      "bg": "bg.sunken",
+      "kind": "ui"
+    },
+    {
+      "fg": "focus.ring",
+      "bg": "accent.subtle",
+      "kind": "ui"
+    },
+    {
+      "fg": "accent.default",
+      "bg": "bg.canvas",
+      "kind": "ui"
+    },
+    {
+      "fg": "accent.default",
+      "bg": "bg.surface",
+      "kind": "ui"
+    },
+    {
+      "fg": "text.default",
+      "bg": "highlight.default",
+      "kind": "text",
+      "themes": [
+        "light",
+        "high-contrast"
+      ]
+    },
+    {
+      "fg": "accent.text",
+      "bg": "bg.surface",
+      "kind": "text"
+    },
+    {
+      "fg": "danger.fg",
+      "bg": "accent.subtle",
+      "kind": "text"
+    },
+    {
+      "fg": "text.muted",
+      "bg": "accent.subtle",
+      "kind": "text"
+    }
+  ]
+}

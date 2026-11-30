@@ -1,0 +1,13 @@
+{
+  "name": "dirigo-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dirigo Interactive design tokens and React Aria Components styles",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-contrast.mjs",
+    "prepare": "npm run build && npm run check"
+  },
+  "files": ["dist", "css", "fonts", "tokens"]
+}

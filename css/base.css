@@ -1,0 +1,88 @@
+/* Dirigo base styles. Load after dist/tokens.css and before components.css. */
+
+/* Open Sans (OFL licence), self-hosted so Electron and Capacitor work offline.
+   Same files as the print collateral system. Point these URLs at wherever the app bundles fonts. */
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/open-sans-latin-400-normal.woff") format("woff"); }
+@font-face { font-family: "Open Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/open-sans-latin-400-italic.woff") format("woff"); }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/open-sans-latin-600-normal.woff") format("woff"); }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/open-sans-latin-700-normal.woff") format("woff"); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  /* rem-based sizing so the UI follows browser zoom, Android text scale and (via Capacitor's
+     text-zoom plugin) iOS Dynamic Type. Never set a px font-size here. */
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--di-font-family-sans);
+  font-size: var(--di-font-size-md);
+  line-height: var(--di-font-line-height-normal);
+  color: var(--di-color-text-default);
+  background: var(--di-color-bg-canvas);
+}
+
+h1, h2, h3, h4 { line-height: var(--di-font-line-height-tight); color: var(--di-color-text-brand); margin: 0 0 var(--di-space-3); }
+h1 { font-size: var(--di-font-size-3xl); font-weight: var(--di-font-weight-bold); }
+h2 { font-size: var(--di-font-size-2xl); font-weight: var(--di-font-weight-bold); }
+h3 { font-size: var(--di-font-size-xl); font-weight: var(--di-font-weight-semibold); }
+h4 { font-size: var(--di-font-size-lg); font-weight: var(--di-font-weight-semibold); }
+p { margin: 0 0 var(--di-space-4); max-width: 70ch; }
+code, kbd, pre { font-family: var(--di-font-family-mono); font-size: 0.9em; }
+
+/* Plain links (React Aria <Link> is styled in components.css). Underlined by default:
+   color alone is not enough to identify a link in body text (SC 1.4.1). */
+a {
+  color: var(--di-color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: from-font;
+}
+a:hover { color: var(--di-color-text-link-hover); text-decoration-thickness: 2px; }
+
+/* One focus style for everything. React Aria components use data-focus-visible instead,
+   but native elements and third-party widgets (pdf.js toolbars, etc.) fall back to this. */
+:focus-visible {
+  outline: var(--di-size-focus-width) solid var(--di-color-focus-ring);
+  outline-offset: var(--di-size-focus-offset);
+}
+:focus:not(:focus-visible) { outline: none; }
+
+::selection { background: var(--di-color-accent-subtle-hover); color: var(--di-color-text-default); }
+
+/* Visually hidden but available to screen readers. React Aria's <VisuallyHidden> does the same. */
+.di-sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Skip link: first focusable element in the app shell. */
+.di-skip-link {
+  position: absolute; left: var(--di-space-3); top: var(--di-space-3); z-index: 1000;
+  padding: var(--di-space-2) var(--di-space-4);
+  background: var(--di-color-bg-surface); color: var(--di-color-text-link);
+  border: var(--di-size-border-strong) solid var(--di-color-focus-ring);
+  border-radius: var(--di-radius-sm);
+  transform: translateY(-200%);
+}
+.di-skip-link:focus { transform: none; }
+
+/* Respect reduced motion everywhere, including React Aria's entering/exiting animations. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Windows High Contrast / forced colors: let the system palette win, but keep boundaries
+   that were drawn with background color alone visible. */
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+}

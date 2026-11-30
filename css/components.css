@@ -1,0 +1,436 @@
+/* Dirigo styles for React Aria Components (react-aria-components).
+   Targets RAC's default class names (.react-aria-*) and its state data attributes
+   (data-hovered, data-pressed, data-focus-visible, data-selected, data-disabled, data-invalid ...).
+   Variants are set with a data attribute, e.g. <Button data-variant="primary">.
+   Only semantic tokens are used here, so every rule works in light, dark and high contrast. */
+
+/* ---------- Shared control sizing ---------- */
+:root {
+  --di-control-height: var(--di-size-target-min);   /* 44px: comfortable on touch */
+  --di-control-pad-x: var(--di-space-4);
+  --di-control-radius: var(--di-radius-md);
+}
+/* Dense desktop layouts (Electron tool panels) can opt in. Keep 24px spacing between targets. */
+[data-density="compact"] {
+  --di-control-height: var(--di-size-target-compact);
+  --di-control-pad-x: var(--di-space-3);
+}
+
+/* Focus ring used by every RAC component. Offset ring sits on the canvas, so it keeps
+   3:1 against the page even when the control itself is dark. */
+.react-aria-Button[data-focus-visible],
+.react-aria-ToggleButton[data-focus-visible],
+.react-aria-Link[data-focus-visible],
+.react-aria-Tab[data-focus-visible],
+.react-aria-Row[data-focus-visible],
+.react-aria-Cell[data-focus-visible],
+.react-aria-Column[data-focus-visible],
+.react-aria-Dialog[data-focus-visible] {
+  outline: var(--di-size-focus-width) solid var(--di-color-focus-ring);
+  outline-offset: var(--di-size-focus-offset);
+}
+
+/* ---------- Button / ToggleButton ---------- */
+.react-aria-Button,
+.react-aria-ToggleButton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--di-space-2);
+  min-height: var(--di-control-height);
+  min-width: var(--di-control-height);
+  padding: 0 var(--di-control-pad-x);
+  font: inherit; font-weight: var(--di-font-weight-semibold); line-height: 1.2;
+  color: var(--di-color-text-default);
+  background: var(--di-color-bg-surface);
+  border: var(--di-size-border-width) solid var(--di-color-border-default);
+  border-radius: var(--di-control-radius);
+  cursor: default;
+  transition: background-color var(--di-motion-duration-fast) var(--di-motion-easing-standard),
+              border-color var(--di-motion-duration-fast) var(--di-motion-easing-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+.react-aria-Button[data-hovered], .react-aria-ToggleButton[data-hovered] { background: var(--di-color-bg-subtle); border-color: var(--di-color-border-strong); }
+.react-aria-Button[data-pressed], .react-aria-ToggleButton[data-pressed] { background: var(--di-color-bg-sunken); }
+
+.react-aria-Button[data-variant="primary"] {
+  color: var(--di-color-text-on-accent);
+  background: var(--di-color-accent-default);
+  border-color: var(--di-color-accent-default);
+}
+.react-aria-Button[data-variant="primary"][data-hovered] { background: var(--di-color-accent-hover); border-color: var(--di-color-accent-hover); }
+.react-aria-Button[data-variant="primary"][data-pressed] { background: var(--di-color-accent-pressed); border-color: var(--di-color-accent-pressed); }
+
+.react-aria-Button[data-variant="danger"] {
+  color: var(--di-color-danger-on-solid);
+  background: var(--di-color-danger-solid);
+  border-color: var(--di-color-danger-solid);
+}
+.react-aria-Button[data-variant="danger"][data-hovered],
+.react-aria-Button[data-variant="danger"][data-pressed] { background: var(--di-color-danger-solid-hover); border-color: var(--di-color-danger-solid-hover); }
+
+/* Quiet: toolbar and icon buttons. Keeps a transparent border so the hit area and the
+   forced-colors outline stay put. */
+.react-aria-Button[data-variant="quiet"] { background: transparent; border-color: transparent; }
+.react-aria-Button[data-variant="quiet"][data-hovered] { background: var(--di-color-bg-subtle); border-color: var(--di-color-border-subtle); }
+
+.react-aria-ToggleButton[data-selected] {
+  color: var(--di-color-accent-text);
+  background: var(--di-color-accent-subtle);
+  border-color: var(--di-color-accent-default);
+  box-shadow: inset 0 0 0 1px var(--di-color-accent-default); /* second cue besides color */
+}
+
+/* Disabled: not required to meet contrast, but kept legible. Prefer explaining why something
+   is unavailable over disabling it. */
+.react-aria-Button[data-disabled],
+.react-aria-ToggleButton[data-disabled] {
+  color: var(--di-color-disabled-fg);
+  background: var(--di-color-disabled-bg);
+  border-color: var(--di-color-disabled-border);
+}
+.react-aria-Button[data-pending] { cursor: progress; }
+
+/* ---------- Link ---------- */
+.react-aria-Link {
+  color: var(--di-color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  border-radius: var(--di-radius-sm);
+  cursor: pointer;
+}
+.react-aria-Link[data-hovered] { color: var(--di-color-text-link-hover); text-decoration-thickness: 2px; }
+.react-aria-Link[data-current] { color: var(--di-color-text-default); font-weight: var(--di-font-weight-semibold); text-decoration: none; }
+
+/* ---------- Form fields: TextField, NumberField, SearchField, Select, ComboBox ---------- */
+.react-aria-TextField,
+.react-aria-NumberField,
+.react-aria-SearchField,
+.react-aria-Select,
+.react-aria-ComboBox,
+.react-aria-DateField,
+.react-aria-RadioGroup,
+.react-aria-CheckboxGroup {
+  display: flex; flex-direction: column; gap: var(--di-space-1);
+  margin-bottom: var(--di-space-4);
+  color: var(--di-color-text-default);
+}
+
+.react-aria-Label {
+  font-weight: var(--di-font-weight-semibold);
+  color: var(--di-color-text-default);
+}
+/* Required marker is decorative; RAC already sets aria-required. Say "required" in the label
+   text or description if the form mixes required and optional fields. */
+[data-required] > .react-aria-Label::after { content: " *"; color: var(--di-color-danger-fg); }
+
+.react-aria-Input,
+.react-aria-TextArea {
+  min-height: var(--di-control-height);
+  width: 100%;
+  padding: var(--di-space-2) var(--di-space-3);
+  font: inherit;
+  color: var(--di-color-text-default);
+  background: var(--di-color-bg-surface);
+  border: var(--di-size-border-width) solid var(--di-color-border-default);
+  border-radius: var(--di-control-radius);
+}
+.react-aria-TextArea { min-height: calc(var(--di-control-height) * 2); resize: vertical; }
+.react-aria-Input::placeholder, .react-aria-TextArea::placeholder { color: var(--di-color-text-muted); opacity: 1; }
+.react-aria-Input[data-hovered], .react-aria-TextArea[data-hovered] { border-color: var(--di-color-border-strong); }
+.react-aria-Input[data-focused], .react-aria-TextArea[data-focused] {
+  outline: var(--di-size-focus-width) solid var(--di-color-focus-ring);
+  outline-offset: 0;
+  border-color: var(--di-color-focus-ring);
+}
+.react-aria-Input[data-invalid], .react-aria-TextArea[data-invalid],
+[data-invalid] > .react-aria-Input, [data-invalid] > .react-aria-Group {
+  border-color: var(--di-color-danger-border);
+  border-width: var(--di-size-border-strong); /* thicker border: not color alone */
+}
+.react-aria-Input[data-disabled], .react-aria-TextArea[data-disabled] {
+  color: var(--di-color-disabled-fg); background: var(--di-color-disabled-bg); border-color: var(--di-color-disabled-border);
+}
+
+.react-aria-Text[slot="description"] { font-size: var(--di-font-size-sm); color: var(--di-color-text-muted); }
+.react-aria-FieldError {
+  display: flex; gap: var(--di-space-1); align-items: flex-start;
+  font-size: var(--di-font-size-sm); font-weight: var(--di-font-weight-semibold);
+  color: var(--di-color-danger-fg);
+}
+/* Icon cue so errors are not color alone. Swap for an SVG icon if preferred. */
+.react-aria-FieldError::before { content: "\26A0\FE0E"; speak: never; }
+
+/* Group wrappers used by NumberField, SearchField, ComboBox */
+.react-aria-Group {
+  display: flex; align-items: stretch;
+  border: var(--di-size-border-width) solid var(--di-color-border-default);
+  border-radius: var(--di-control-radius);
+  background: var(--di-color-bg-surface);
+  overflow: hidden;
+}
+.react-aria-Group[data-focus-within] { outline: var(--di-size-focus-width) solid var(--di-color-focus-ring); border-color: var(--di-color-focus-ring); }
+.react-aria-Group .react-aria-Input { border: 0; border-radius: 0; outline: none; }
+.react-aria-Group .react-aria-Button { border: 0; border-radius: 0; border-left: var(--di-size-border-width) solid var(--di-color-border-subtle); }
+.react-aria-ComboBox .react-aria-Input { padding-right: var(--di-control-height); }
+.react-aria-ComboBox > div:has(> .react-aria-Input) { position: relative; }
+.react-aria-ComboBox .react-aria-Button {
+  position: absolute; right: 0; top: 0; bottom: 0;
+  border-color: transparent; background: transparent; padding: 0;
+}
+
+/* Select trigger */
+.react-aria-Select .react-aria-Button { justify-content: space-between; font-weight: var(--di-font-weight-regular); width: 100%; }
+.react-aria-SelectValue[data-placeholder] { color: var(--di-color-text-muted); }
+
+/* ---------- Checkbox, Radio, Switch ---------- */
+.react-aria-Checkbox,
+.react-aria-Radio,
+.react-aria-Switch {
+  display: inline-flex; align-items: center; gap: var(--di-space-3);
+  min-height: var(--di-control-height);
+  color: var(--di-color-text-default);
+  forced-color-adjust: none;
+}
+/* Checkbox expects: <Checkbox><div className="checkbox"><svg viewBox="0 0 18 18" aria-hidden="true">
+   <polyline points="1 9 7 14 15 4" /></svg></div>Label</Checkbox> */
+.react-aria-Checkbox .checkbox {
+  flex: none; width: 1.25rem; height: 1.25rem;
+  display: grid; place-items: center;
+  background: var(--di-color-bg-surface);
+  border: var(--di-size-border-strong) solid var(--di-color-border-default);
+  border-radius: var(--di-radius-sm);
+}
+.react-aria-Checkbox .checkbox svg {
+  width: 0.875rem; height: 0.875rem; fill: none;
+  stroke: var(--di-color-text-on-accent); stroke-width: 3px;
+  stroke-dasharray: 22; stroke-dashoffset: 66;
+  transition: stroke-dashoffset var(--di-motion-duration-base);
+}
+.react-aria-Checkbox[data-hovered] .checkbox { border-color: var(--di-color-border-strong); }
+.react-aria-Checkbox[data-selected] .checkbox,
+.react-aria-Checkbox[data-indeterminate] .checkbox { background: var(--di-color-accent-default); border-color: var(--di-color-accent-default); }
+.react-aria-Checkbox[data-selected] .checkbox svg { stroke-dashoffset: 44; }
+.react-aria-Checkbox[data-indeterminate] .checkbox svg { stroke: none; fill: var(--di-color-text-on-accent); }
+.react-aria-Checkbox[data-invalid] .checkbox { border-color: var(--di-color-danger-border); }
+.react-aria-Checkbox[data-focus-visible] .checkbox { outline: var(--di-size-focus-width) solid var(--di-color-focus-ring); outline-offset: var(--di-size-focus-offset); }
+.react-aria-Checkbox[data-disabled] { color: var(--di-color-disabled-fg); }
+.react-aria-Checkbox[data-disabled] .checkbox { background: var(--di-color-disabled-bg); border-color: var(--di-color-disabled-border); }
+
+.react-aria-Radio::before {
+  content: ""; flex: none; width: 1.25rem; height: 1.25rem;
+  border: var(--di-size-border-strong) solid var(--di-color-border-default);
+  border-radius: 50%;
+  background: var(--di-color-bg-surface);
+  transition: border-width var(--di-motion-duration-fast);
+}
+.react-aria-Radio[data-hovered]::before { border-color: var(--di-color-border-strong); }
+.react-aria-Radio[data-selected]::before { border: 0.375rem solid var(--di-color-accent-default); }
+.react-aria-Radio[data-focus-visible]::before { outline: var(--di-size-focus-width) solid var(--di-color-focus-ring); outline-offset: var(--di-size-focus-offset); }
+.react-aria-Radio[data-invalid]::before { border-color: var(--di-color-danger-border); }
+.react-aria-Radio[data-disabled] { color: var(--di-color-disabled-fg); }
+.react-aria-Radio[data-disabled]::before { border-color: var(--di-color-disabled-border); background: var(--di-color-disabled-bg); }
+.react-aria-RadioGroup[data-orientation="horizontal"] > div,
+.react-aria-CheckboxGroup > div { display: flex; flex-wrap: wrap; gap: var(--di-space-4); }
+
+/* Switch expects: <Switch><div className="indicator" />Label</Switch> */
+.react-aria-Switch .indicator {
+  flex: none; position: relative; width: 2.5rem; height: 1.5rem;
+  background: var(--di-color-bg-surface);
+  border: var(--di-size-border-strong) solid var(--di-color-border-default);
+  border-radius: var(--di-radius-full);
+  transition: background-color var(--di-motion-duration-base);
+}
+.react-aria-Switch .indicator::before {
+  content: ""; position: absolute; top: 0.125rem; left: 0.125rem;
+  width: 1rem; height: 1rem; border-radius: 50%;
+  background: var(--di-color-border-default);
+  transition: transform var(--di-motion-duration-base) var(--di-motion-easing-standard);
+}
+.react-aria-Switch[data-selected] .indicator { background: var(--di-color-accent-default); border-color: var(--di-color-accent-default); }
+.react-aria-Switch[data-selected] .indicator::before { transform: translateX(1rem); background: var(--di-color-text-on-accent); }
+.react-aria-Switch[data-focus-visible] .indicator { outline: var(--di-size-focus-width) solid var(--di-color-focus-ring); outline-offset: var(--di-size-focus-offset); }
+.react-aria-Switch[data-disabled] { color: var(--di-color-disabled-fg); }
+
+/* ---------- Popover, ListBox, Menu (Select, ComboBox, MenuTrigger) ---------- */
+.react-aria-Popover {
+  min-width: var(--trigger-width);
+  max-width: min(32rem, calc(100vw - 2rem));
+  background: var(--di-color-bg-surface);
+  color: var(--di-color-text-default);
+  border: var(--di-size-border-width) solid var(--di-color-border-default);
+  border-radius: var(--di-radius-md);
+  box-shadow: var(--di-shadow-overlay);
+  overflow: auto;
+}
+.react-aria-Popover[data-entering] { animation: di-fade-in var(--di-motion-duration-fast) var(--di-motion-easing-standard); }
+.react-aria-Popover[data-exiting] { animation: di-fade-in var(--di-motion-duration-fast) reverse; }
+
+.react-aria-ListBox,
+.react-aria-Menu { padding: var(--di-space-1); outline: none; max-height: inherit; overflow: auto; }
+
+.react-aria-ListBoxItem,
+.react-aria-MenuItem {
+  display: flex; align-items: center; gap: var(--di-space-2);
+  min-height: var(--di-control-height);
+  padding: 0 var(--di-space-3);
+  border-radius: var(--di-radius-sm);
+  color: var(--di-color-text-default);
+  outline: none; cursor: default;
+}
+.react-aria-ListBoxItem[data-focused],
+.react-aria-MenuItem[data-focused] { background: var(--di-color-accent-subtle); }
+.react-aria-ListBoxItem[data-focus-visible],
+.react-aria-MenuItem[data-focus-visible] { outline: var(--di-size-focus-width) solid var(--di-color-focus-ring); outline-offset: calc(var(--di-size-focus-width) * -1); }
+.react-aria-ListBoxItem[data-selected],
+.react-aria-MenuItem[data-selected] { font-weight: var(--di-font-weight-semibold); }
+/* Check mark for selected options: a second cue besides weight and background. */
+.react-aria-ListBoxItem[data-selected]::after,
+.react-aria-MenuItem[data-selected]::after { content: "\2713"; margin-left: auto; color: var(--di-color-accent-text); }
+.react-aria-ListBoxItem[data-disabled],
+.react-aria-MenuItem[data-disabled] { color: var(--di-color-disabled-fg); }
+.react-aria-MenuItem[data-variant="danger"] { color: var(--di-color-danger-fg); }
+.react-aria-Separator { height: 1px; margin: var(--di-space-1) 0; background: var(--di-color-border-subtle); border: 0; }
+.react-aria-Header { padding: var(--di-space-2) var(--di-space-3) var(--di-space-1); font-size: var(--di-font-size-sm); font-weight: var(--di-font-weight-bold); color: var(--di-color-text-muted); }
+
+/* ---------- Modal and Dialog ---------- */
+.react-aria-ModalOverlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  padding: var(--di-space-4);
+  background: rgb(0 0 0 / 0.5);
+}
+.react-aria-ModalOverlay[data-entering] { animation: di-fade-in var(--di-motion-duration-base); }
+.react-aria-ModalOverlay[data-exiting] { animation: di-fade-in var(--di-motion-duration-fast) reverse; }
+.react-aria-Modal {
+  width: min(36rem, 100%);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  background: var(--di-color-bg-surface);
+  color: var(--di-color-text-default);
+  border: var(--di-size-border-width) solid var(--di-color-border-default);
+  border-radius: var(--di-radius-lg);
+  box-shadow: var(--di-shadow-overlay);
+}
+.react-aria-Dialog { padding: var(--di-space-5); outline: none; }
+.react-aria-Dialog .react-aria-Heading { margin-top: 0; font-size: var(--di-font-size-xl); }
+.di-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--di-space-3); margin-top: var(--di-space-5); }
+
+/* ---------- Tabs ---------- */
+.react-aria-TabList {
+  display: flex; gap: var(--di-space-1);
+  border-bottom: var(--di-size-border-width) solid var(--di-color-border-default);
+}
+.react-aria-TabList[data-orientation="vertical"] { flex-direction: column; border-bottom: 0; border-right: var(--di-size-border-width) solid var(--di-color-border-default); }
+.react-aria-Tab {
+  min-height: var(--di-control-height);
+  padding: 0 var(--di-space-4);
+  display: flex; align-items: center;
+  color: var(--di-color-text-muted);
+  font-weight: var(--di-font-weight-semibold);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  cursor: default;
+}
+.react-aria-Tab[data-hovered] { color: var(--di-color-text-default); background: var(--di-color-bg-subtle); }
+.react-aria-Tab[data-selected] { color: var(--di-color-accent-text); border-bottom-color: var(--di-color-accent-default); }
+.react-aria-Tab[data-disabled] { color: var(--di-color-disabled-fg); }
+.react-aria-TabPanel { padding: var(--di-space-4) 0; }
+.react-aria-TabPanel[data-focus-visible] { outline: var(--di-size-focus-width) solid var(--di-color-focus-ring); outline-offset: var(--di-size-focus-offset); }
+
+/* ---------- Table ---------- */
+.react-aria-Table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--di-color-bg-surface);
+  color: var(--di-color-text-default);
+}
+.react-aria-Column {
+  text-align: start; padding: var(--di-space-2) var(--di-space-3);
+  font-weight: var(--di-font-weight-bold);
+  background: var(--di-color-bg-subtle);
+  border-bottom: var(--di-size-border-strong) solid var(--di-color-border-default);
+}
+.react-aria-Column[data-allows-sorting] { cursor: default; }
+.react-aria-Cell { padding: var(--di-space-2) var(--di-space-3); border-bottom: var(--di-size-border-width) solid var(--di-color-border-subtle); }
+.react-aria-Row[data-hovered] { background: var(--di-color-bg-subtle); }
+.react-aria-Row[data-selected] {
+  background: var(--di-color-accent-subtle);
+  box-shadow: inset var(--di-size-focus-width) 0 0 var(--di-color-accent-default); /* edge bar, not color alone */
+}
+.react-aria-Row[data-focus-visible], .react-aria-Cell[data-focus-visible] { outline-offset: calc(var(--di-size-focus-width) * -1); }
+
+/* ---------- Tooltip ---------- */
+.react-aria-Tooltip {
+  max-width: 20rem;
+  padding: var(--di-space-2) var(--di-space-3);
+  font-size: var(--di-font-size-sm);
+  color: var(--di-color-text-inverse);
+  background: var(--di-color-bg-inverse);
+  border-radius: var(--di-radius-sm);
+  box-shadow: var(--di-shadow-raised);
+}
+
+/* ---------- ProgressBar / Meter ---------- */
+.react-aria-ProgressBar, .react-aria-Meter { display: grid; grid-template-columns: 1fr auto; gap: var(--di-space-1) var(--di-space-3); }
+.react-aria-ProgressBar .bar, .react-aria-Meter .bar {
+  grid-column: 1 / -1; height: 0.5rem;
+  border: var(--di-size-border-width) solid var(--di-color-border-default);
+  border-radius: var(--di-radius-full);
+  background: var(--di-color-bg-sunken);
+  overflow: hidden;
+}
+.react-aria-ProgressBar .fill, .react-aria-Meter .fill { height: 100%; background: var(--di-color-accent-default); }
+
+/* ---------- Status messages (alerts, inline notices, toasts) ---------- */
+/* Use with an icon and a text prefix ("Error:", "Saved"), not color alone.
+   Put role="status" or role="alert" on the live region, not on every notice. */
+.di-notice, .react-aria-Toast {
+  display: flex; gap: var(--di-space-3); align-items: flex-start;
+  padding: var(--di-space-3) var(--di-space-4);
+  border: var(--di-size-border-width) solid var(--di-color-info-border);
+  border-left-width: 0.25rem;
+  border-radius: var(--di-radius-md);
+  background: var(--di-color-info-bg);
+  color: var(--di-color-info-fg);
+}
+.di-notice[data-tone="success"], .react-aria-Toast[data-tone="success"] { background: var(--di-color-success-bg); color: var(--di-color-success-fg); border-color: var(--di-color-success-border); }
+.di-notice[data-tone="warning"], .react-aria-Toast[data-tone="warning"] { background: var(--di-color-warning-bg); color: var(--di-color-warning-fg); border-color: var(--di-color-warning-border); }
+.di-notice[data-tone="danger"],  .react-aria-Toast[data-tone="danger"]  { background: var(--di-color-danger-bg);  color: var(--di-color-danger-fg);  border-color: var(--di-color-danger-border); }
+.react-aria-ToastRegion { position: fixed; bottom: var(--di-space-4); right: var(--di-space-4); display: flex; flex-direction: column; gap: var(--di-space-2); z-index: 200; }
+
+/* Badge: short status labels in tables (e.g. "Tagged", "Needs review"). */
+.di-badge {
+  display: inline-flex; align-items: center; gap: var(--di-space-1);
+  padding: 0.125rem var(--di-space-2);
+  font-size: var(--di-font-size-sm); font-weight: var(--di-font-weight-semibold);
+  border: var(--di-size-border-width) solid currentColor;
+  border-radius: var(--di-radius-full);
+  color: var(--di-color-info-fg); background: var(--di-color-info-bg);
+}
+.di-badge[data-tone="success"] { color: var(--di-color-success-fg); background: var(--di-color-success-bg); }
+.di-badge[data-tone="warning"] { color: var(--di-color-warning-fg); background: var(--di-color-warning-bg); }
+.di-badge[data-tone="danger"]  { color: var(--di-color-danger-fg);  background: var(--di-color-danger-bg); }
+
+/* Brand accent rule (gold). Decorative only, never text. */
+.di-rule { height: 4px; border: 0; background: var(--di-color-highlight-default); margin: var(--di-space-5) 0; }
+
+@keyframes di-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Windows High Contrast / forced colors ---------- */
+@media (forced-colors: active) {
+  .react-aria-Button, .react-aria-ToggleButton, .react-aria-Input, .react-aria-TextArea,
+  .react-aria-Group, .react-aria-Popover, .react-aria-Modal { border-color: ButtonText; }
+  .react-aria-Button[data-disabled] { color: GrayText; border-color: GrayText; }
+  .react-aria-ToggleButton[data-selected],
+  .react-aria-Checkbox[data-selected] .checkbox,
+  .react-aria-Switch[data-selected] .indicator { background: Highlight; border-color: Highlight; }
+  .react-aria-Checkbox .checkbox svg { stroke: HighlightText; }
+  .react-aria-Switch .indicator::before { background: ButtonText; }
+  .react-aria-Switch[data-selected] .indicator::before { background: HighlightText; }
+  .react-aria-Radio::before { border-color: ButtonText; background: Canvas; }
+  .react-aria-Radio[data-selected]::before { border-color: Highlight; }
+  .react-aria-ListBoxItem[data-focused], .react-aria-MenuItem[data-focused],
+  .react-aria-Row[data-selected] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .react-aria-Tab[data-selected] { border-bottom-color: Highlight; }
+  .react-aria-ProgressBar .fill, .react-aria-Meter .fill { background: Highlight; }
+  [data-focus-visible], .react-aria-Checkbox[data-focus-visible] .checkbox,
+  .react-aria-Radio[data-focus-visible]::before, .react-aria-Switch[data-focus-visible] .indicator { outline-color: Highlight; }
+}

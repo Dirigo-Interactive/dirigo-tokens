@@ -1,0 +1,820 @@
+{
+  "color": {
+    "blue": {
+      "10": {
+        "$type": "color",
+        "$value": "#ecf4ff",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.11,
+            "onGray100": 16.24,
+            "source": "figma"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#dae9ff",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.23,
+            "onGray100": 14.64,
+            "source": "figma"
+          }
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#b4d2ff",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.54,
+            "onGray100": 11.66,
+            "source": "figma"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#84b5ff",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.09,
+            "onGray100": 8.6,
+            "source": "figma"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#5a97f3",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.93,
+            "onGray100": 6.13,
+            "source": "figma"
+          }
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#3c77d1",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 4.42,
+            "onGray100": 4.07,
+            "source": "figma"
+          }
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#1d59b0",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 6.76,
+            "onGray100": 2.66,
+            "source": "figma"
+          }
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#0a3d86",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 10.37,
+            "onGray100": 1.73,
+            "source": "figma (brand)"
+          }
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#002253",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 15.51,
+            "onGray100": 1.16,
+            "source": "figma (brand)"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#041632",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 18.01,
+            "onGray100": 1.0,
+            "source": "harmonized v2"
+          }
+        }
+      }
+    },
+    "green": {
+      "10": {
+        "$type": "color",
+        "$value": "#ebf6ef",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.11,
+            "onGray100": 16.25,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#d7ede0",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.23,
+            "onGray100": 14.64,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#acdbc0",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.54,
+            "onGray100": 11.69,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#72c499",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.09,
+            "onGray100": 8.63,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#36aa76",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.93,
+            "onGray100": 6.14,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#0a895a",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 4.43,
+            "onGray100": 4.06,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#046944",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 6.75,
+            "onGray100": 2.66,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#024a2e",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 10.39,
+            "onGray100": 1.73,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#012b19",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 15.43,
+            "onGray100": 1.17,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#011b0f",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 18.03,
+            "onGray100": 1.0,
+            "source": "harmonized v2"
+          }
+        }
+      }
+    },
+    "red": {
+      "10": {
+        "$type": "color",
+        "$value": "#fdf1ef",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.1,
+            "onGray100": 16.29,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#ffe1dd",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.23,
+            "onGray100": 14.62,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#fdc2bb",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.54,
+            "onGray100": 11.66,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#fe978d",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.09,
+            "onGray100": 8.59,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#f66a62",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.93,
+            "onGray100": 6.13,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#d24844",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 4.42,
+            "onGray100": 4.07,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#af2427",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 6.76,
+            "onGray100": 2.66,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#840813",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 10.37,
+            "onGray100": 1.74,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#510107",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 15.47,
+            "onGray100": 1.16,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#320707",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 17.96,
+            "onGray100": 1.0,
+            "source": "harmonized v2"
+          }
+        }
+      }
+    },
+    "yellow": {
+      "10": {
+        "$type": "color",
+        "$value": "#fef2d6",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.11,
+            "onGray100": 16.18,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#fee5ac",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.23,
+            "onGray100": 14.58,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#fbc958",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.54,
+            "onGray100": 11.65,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#e7a900",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.08,
+            "onGray100": 8.63,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#c78c0a",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.92,
+            "onGray100": 6.16,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#a36d0a",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 4.42,
+            "onGray100": 4.07,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#815104",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 6.75,
+            "onGray100": 2.67,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#5e3704",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 10.37,
+            "onGray100": 1.73,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#3a1d00",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 15.49,
+            "onGray100": 1.16,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#281000",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 18.04,
+            "onGray100": 1.0,
+            "source": "harmonized v2"
+          }
+        }
+      }
+    },
+    "gray": {
+      "0": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.0,
+            "onGray100": 17.99,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#f9fafc",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.04,
+            "onGray100": 17.23,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#f1f3f7",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.11,
+            "onGray100": 16.2,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#e5e8ec",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.23,
+            "onGray100": 14.64,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#cbd0d8",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.55,
+            "onGray100": 11.61,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#afb4bb",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.09,
+            "onGray100": 8.63,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#92979e",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.94,
+            "onGray100": 6.12,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#74787f",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 4.43,
+            "onGray100": 4.06,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#575c62",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 6.75,
+            "onGray100": 2.67,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#3c4047",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 10.41,
+            "onGray100": 1.73,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#21242a",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 15.55,
+            "onGray100": 1.16,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#13171c",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 17.99,
+            "onGray100": 1.0,
+            "source": "harmonized v2"
+          }
+        }
+      }
+    },
+    "gold": {
+      "default": {
+        "$type": "color",
+        "$value": "#fcb700",
+        "$description": "Print collateral accent. Fills and rules only, never text.",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.76,
+            "onGray100": 10.21,
+            "source": "print collateral"
+          }
+        }
+      }
+    },
+    "cream": {
+      "default": {
+        "$type": "color",
+        "$value": "#f5efe6",
+        "$description": "Print collateral warm surface.",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.14,
+            "onGray100": 15.74,
+            "source": "print collateral"
+          }
+        }
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": [
+          "Open Sans",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Consolas",
+          "monospace"
+        ]
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700
+      }
+    },
+    "size": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "0.8125rem"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "0.875rem"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "1rem"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "1.125rem"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "1.375rem"
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "1.75rem"
+      },
+      "3xl": {
+        "$type": "dimension",
+        "$value": "2.25rem"
+      }
+    },
+    "lineHeight": {
+      "tight": {
+        "$type": "number",
+        "$value": 1.2
+      },
+      "normal": {
+        "$type": "number",
+        "$value": 1.5
+      }
+    }
+  },
+  "space": {
+    "0": {
+      "$type": "dimension",
+      "$value": "0"
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": "0.25rem"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "0.5rem"
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "0.75rem"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "1rem"
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "1.5rem"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "2rem"
+    },
+    "7": {
+      "$type": "dimension",
+      "$value": "3rem"
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "4rem"
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": "0"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "0.25rem"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "0.375rem"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "0.75rem"
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "9999px"
+    }
+  },
+  "size": {
+    "target": {
+      "min": {
+        "$type": "dimension",
+        "$value": "2.75rem",
+        "$description": "44px minimum touch target"
+      },
+      "compact": {
+        "$type": "dimension",
+        "$value": "2rem",
+        "$description": "Desktop-only dense controls; keep 24px spacing per WCAG 2.5.8"
+      }
+    },
+    "focus": {
+      "width": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "2px"
+      }
+    },
+    "border": {
+      "width": {
+        "$type": "dimension",
+        "$value": "1px"
+      },
+      "strong": {
+        "$type": "dimension",
+        "$value": "2px"
+      }
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": "0 1px 2px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.08)"
+    },
+    "overlay": {
+      "$type": "shadow",
+      "$value": "0 8px 24px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.12)"
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$type": "duration",
+        "$value": "120ms"
+      },
+      "base": {
+        "$type": "duration",
+        "$value": "200ms"
+      }
+    },
+    "easing": {
+      "standard": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  }
+}
