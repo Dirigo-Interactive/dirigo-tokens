@@ -1,8 +1,11 @@
 # Dirigo design tokens
 
-Colour, type, spacing and component styles for Dirigo tools (pdffer first), built for
+Colour, type, spacing and component styles for Dirigo tools, built for
 React Aria Components and plain CSS. One web codebase covers browser, Electron and
 Capacitor, so one stylesheet covers all three.
+
+- Figma - https://www.figma.com/design/MHLUsIdASaOZJ0o24tFynL/DI-color-palettes-v2?node-id=0-1&t=WQON4LJDJ543ZU35-1
+- Blue80 is primary brand color
 
 ## What's here
 
