@@ -1,11 +1,11 @@
 # Dirigo design tokens
 
-Colour, type, spacing and component styles for Dirigo tools (pdffer first), built for
+Color, type, spacing and component styles for Dirigo tools (pdffer first), built for
 React Aria Components and plain CSS. One web codebase covers browser, Electron and
 Capacitor, so one stylesheet covers all three.
 
 - [Figma](https://www.figma.com/design/MHLUsIdASaOZJ0o24tFynL/DI-color-palettes-v2?node-id=0-1&t=WQON4LJDJ543ZU35-1)
-- [PDF](DI_color_palletes.pdf)
+- [PDF](DI_color_palettes.pdf)
 
 
 ![Color palette](DI_color_palettes.jpg)
@@ -22,7 +22,8 @@ Capacitor, so one stylesheet covers all three.
 | `css/base.css` | Fonts, body type, links, focus fallback, skip link, reduced motion, forced colors |
 | `css/components.css` | Styles for React Aria Components, keyed to their data attributes |
 | `fonts/` | Open Sans (OFL), the same files as the print collateral system |
-| `preview.html` | Palette, overlays on a sample PDF page, and components in all three themes. Rebuilt by `npm run build` |
+| `preview.html` | Contrast table, palette, overlays on a sample PDF page, and components in all three themes. Rebuilt by `npm run build` |
+| `dist/contrast-table.json` | The contrast table's numbers: lowest ratio and rating for every pair of steps |
 | `preview/template.html`, `scripts/build-preview.mjs` | Static demo markup and the script that fills in styles, swatches and contrast |
 
 ## Use it
@@ -123,6 +124,17 @@ from 44px to 32px tall. Keep at least 24px between targets (WCAG 2.5.8).
 
 If you add a component that puts text on a new background, add the pair to
 `contrast-pairs.json` first. The build won't catch a pairing it doesn't know about.
+
+## Contrast table
+
+The table compares every color, not just grays. Each row and column is a step, standing for all
+eight colors at that step, so each cell covers 64 color pairs: the 70 and 10 cell includes Blue 70
+on Red 10, Teal 70 on Yellow 10, and so on. Because every ramp shares one lightness ladder, the
+pairs in a cell differ by about 0.2:1 at most and always get the same rating. Each cell shows the
+lowest ratio. The preview build fails if a color change ever splits a cell across two ratings.
+
+Quick reads: steps 70 to 100 are AA text on steps 0 to 20; steps 80 to 100 are AA text on steps
+0 to 40; step 60 on light backgrounds is for icons, borders and large text only.
 
 ## Palette notes (v2)
 

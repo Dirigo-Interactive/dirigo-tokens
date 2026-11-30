@@ -1,0 +1,1351 @@
+{
+  "note": "Each cell covers every color pair at the two steps; min is the lowest ratio among them.",
+  "columns": [
+    {
+      "key": "0",
+      "colors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "key": "5",
+      "colors": [
+        "#f9fafc"
+      ]
+    },
+    {
+      "key": "10",
+      "colors": [
+        "#ecf4ff",
+        "#f5f1fe",
+        "#eaf6f6",
+        "#ebf6ef",
+        "#fef2d6",
+        "#fff1e4",
+        "#fdf1ef",
+        "#f1f3f7"
+      ]
+    },
+    {
+      "key": "20",
+      "colors": [
+        "#dae9ff",
+        "#ece4fc",
+        "#d5eced",
+        "#d7ede0",
+        "#fee5ac",
+        "#fee3cb",
+        "#ffe1dd",
+        "#e5e8ec"
+      ]
+    },
+    {
+      "key": "30",
+      "colors": [
+        "#b4d2ff",
+        "#d9c8fa",
+        "#a8d9db",
+        "#acdbc0",
+        "#fbc958",
+        "#ffc496",
+        "#fdc2bb",
+        "#cbd0d8"
+      ]
+    },
+    {
+      "key": "40",
+      "colors": [
+        "#84b5ff",
+        "#c2a5f7",
+        "#68c1c6",
+        "#72c499",
+        "#e7a900",
+        "#fc9c53",
+        "#fe978d",
+        "#afb4bb"
+      ]
+    },
+    {
+      "key": "50",
+      "colors": [
+        "#5a97f3",
+        "#aa83e9",
+        "#17a7ad",
+        "#36aa76",
+        "#c78c0a",
+        "#e97816",
+        "#f66a62",
+        "#92979e"
+      ]
+    },
+    {
+      "key": "60",
+      "colors": [
+        "#3c77d1",
+        "#8b64c7",
+        "#04858b",
+        "#0a895a",
+        "#a36d0a",
+        "#c05b03",
+        "#d24844",
+        "#74787f"
+      ]
+    },
+    {
+      "key": "70",
+      "colors": [
+        "#1d59b0",
+        "#6e46a7",
+        "#08666a",
+        "#046944",
+        "#815104",
+        "#964304",
+        "#af2427",
+        "#575c62"
+      ]
+    },
+    {
+      "key": "80",
+      "colors": [
+        "#0a3d86",
+        "#502d7e",
+        "#04484b",
+        "#024a2e",
+        "#5e3704",
+        "#6d2d02",
+        "#840813",
+        "#3c4047"
+      ]
+    },
+    {
+      "key": "90",
+      "colors": [
+        "#002253",
+        "#2f174e",
+        "#03292b",
+        "#012b19",
+        "#3a1d00",
+        "#431600",
+        "#510107",
+        "#21242a"
+      ]
+    },
+    {
+      "key": "100",
+      "colors": [
+        "#041632",
+        "#1c102f",
+        "#021a1b",
+        "#011b0f",
+        "#281000",
+        "#2e0c00",
+        "#320707",
+        "#13171c"
+      ]
+    },
+    {
+      "key": "gold",
+      "colors": [
+        "#fcb700"
+      ]
+    },
+    {
+      "key": "cream",
+      "colors": [
+        "#f5efe6"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "key": "0",
+      "label": "0 (white)",
+      "cells": [
+        null,
+        {
+          "pairs": 1,
+          "min": 1.04,
+          "max": 1.04,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.1,
+          "max": 1.11,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.23,
+          "max": 1.23,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.54,
+          "max": 1.55,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 2.08,
+          "max": 2.1,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 2.92,
+          "max": 2.94,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 4.42,
+          "max": 4.44,
+          "grade": "large"
+        },
+        {
+          "pairs": 8,
+          "min": 6.73,
+          "max": 6.78,
+          "grade": "aa"
+        },
+        {
+          "pairs": 8,
+          "min": 10.33,
+          "max": 10.41,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 15.43,
+          "max": 15.55,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 17.96,
+          "max": 18.04,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 1,
+          "min": 1.76,
+          "max": 1.76,
+          "grade": "fail"
+        },
+        {
+          "pairs": 1,
+          "min": 1.14,
+          "max": 1.14,
+          "grade": "fail"
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "label": "5 (near-white)",
+      "cells": [
+        {
+          "pairs": 1,
+          "min": 1.04,
+          "max": 1.04,
+          "grade": "fail"
+        },
+        null,
+        {
+          "pairs": 8,
+          "min": 1.06,
+          "max": 1.06,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.18,
+          "max": 1.18,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.47,
+          "max": 1.48,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 2,
+          "max": 2.01,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 2.8,
+          "max": 2.82,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 4.23,
+          "max": 4.25,
+          "grade": "large"
+        },
+        {
+          "pairs": 8,
+          "min": 6.45,
+          "max": 6.49,
+          "grade": "aa"
+        },
+        {
+          "pairs": 8,
+          "min": 9.89,
+          "max": 9.97,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 14.78,
+          "max": 14.89,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 17.2,
+          "max": 17.27,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 1,
+          "min": 1.69,
+          "max": 1.69,
+          "grade": "fail"
+        },
+        {
+          "pairs": 1,
+          "min": 1.09,
+          "max": 1.09,
+          "grade": "fail"
+        }
+      ]
+    },
+    {
+      "key": "10",
+      "label": "10",
+      "cells": [
+        {
+          "pairs": 8,
+          "min": 1.1,
+          "max": 1.11,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.06,
+          "max": 1.06,
+          "grade": "fail"
+        },
+        null,
+        {
+          "pairs": 64,
+          "min": 1.11,
+          "max": 1.12,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.38,
+          "max": 1.4,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.87,
+          "max": 1.9,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 2.63,
+          "max": 2.67,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 3.97,
+          "max": 4.02,
+          "grade": "large"
+        },
+        {
+          "pairs": 64,
+          "min": 6.06,
+          "max": 6.14,
+          "grade": "aa"
+        },
+        {
+          "pairs": 64,
+          "min": 9.29,
+          "max": 9.43,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 13.88,
+          "max": 14.08,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 16.15,
+          "max": 16.33,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 1.59,
+          "max": 1.6,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.03,
+          "max": 1.03,
+          "grade": "fail"
+        }
+      ]
+    },
+    {
+      "key": "20",
+      "label": "20",
+      "cells": [
+        {
+          "pairs": 8,
+          "min": 1.23,
+          "max": 1.23,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.18,
+          "max": 1.18,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.11,
+          "max": 1.12,
+          "grade": "fail"
+        },
+        null,
+        {
+          "pairs": 64,
+          "min": 1.25,
+          "max": 1.26,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.69,
+          "max": 1.71,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 2.37,
+          "max": 2.4,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 3.58,
+          "max": 3.61,
+          "grade": "large"
+        },
+        {
+          "pairs": 64,
+          "min": 5.46,
+          "max": 5.52,
+          "grade": "aa"
+        },
+        {
+          "pairs": 64,
+          "min": 8.37,
+          "max": 8.47,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 12.5,
+          "max": 12.65,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 14.56,
+          "max": 14.67,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 1.43,
+          "max": 1.43,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.08,
+          "max": 1.08,
+          "grade": "fail"
+        }
+      ]
+    },
+    {
+      "key": "30",
+      "label": "30",
+      "cells": [
+        {
+          "pairs": 8,
+          "min": 1.54,
+          "max": 1.55,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.47,
+          "max": 1.48,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.38,
+          "max": 1.4,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.25,
+          "max": 1.26,
+          "grade": "fail"
+        },
+        null,
+        {
+          "pairs": 64,
+          "min": 1.35,
+          "max": 1.36,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.89,
+          "max": 1.91,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 2.85,
+          "max": 2.88,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 4.35,
+          "max": 4.41,
+          "grade": "large"
+        },
+        {
+          "pairs": 64,
+          "min": 6.66,
+          "max": 6.77,
+          "grade": "aa"
+        },
+        {
+          "pairs": 64,
+          "min": 9.96,
+          "max": 10.11,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 11.59,
+          "max": 11.72,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 1.14,
+          "max": 1.15,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.35,
+          "max": 1.36,
+          "grade": "fail"
+        }
+      ]
+    },
+    {
+      "key": "40",
+      "label": "40",
+      "cells": [
+        {
+          "pairs": 8,
+          "min": 2.08,
+          "max": 2.1,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 2,
+          "max": 2.01,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.87,
+          "max": 1.9,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.69,
+          "max": 1.71,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.35,
+          "max": 1.36,
+          "grade": "fail"
+        },
+        null,
+        {
+          "pairs": 64,
+          "min": 1.39,
+          "max": 1.41,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 2.11,
+          "max": 2.13,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 3.21,
+          "max": 3.25,
+          "grade": "large"
+        },
+        {
+          "pairs": 64,
+          "min": 4.93,
+          "max": 5,
+          "grade": "aa"
+        },
+        {
+          "pairs": 64,
+          "min": 7.36,
+          "max": 7.46,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 8.57,
+          "max": 8.65,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 1.18,
+          "max": 1.19,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.82,
+          "max": 1.83,
+          "grade": "fail"
+        }
+      ]
+    },
+    {
+      "key": "50",
+      "label": "50",
+      "cells": [
+        {
+          "pairs": 8,
+          "min": 2.92,
+          "max": 2.94,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 2.8,
+          "max": 2.82,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 2.63,
+          "max": 2.67,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 2.37,
+          "max": 2.4,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.89,
+          "max": 1.91,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.39,
+          "max": 1.41,
+          "grade": "fail"
+        },
+        null,
+        {
+          "pairs": 64,
+          "min": 1.5,
+          "max": 1.52,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 2.29,
+          "max": 2.32,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 3.51,
+          "max": 3.56,
+          "grade": "large"
+        },
+        {
+          "pairs": 64,
+          "min": 5.24,
+          "max": 5.32,
+          "grade": "aa"
+        },
+        {
+          "pairs": 64,
+          "min": 6.1,
+          "max": 6.17,
+          "grade": "aa"
+        },
+        {
+          "pairs": 8,
+          "min": 1.66,
+          "max": 1.67,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 2.56,
+          "max": 2.58,
+          "grade": "fail"
+        }
+      ]
+    },
+    {
+      "key": "60",
+      "label": "60",
+      "cells": [
+        {
+          "pairs": 8,
+          "min": 4.42,
+          "max": 4.44,
+          "grade": "large"
+        },
+        {
+          "pairs": 8,
+          "min": 4.23,
+          "max": 4.25,
+          "grade": "large"
+        },
+        {
+          "pairs": 64,
+          "min": 3.97,
+          "max": 4.02,
+          "grade": "large"
+        },
+        {
+          "pairs": 64,
+          "min": 3.58,
+          "max": 3.61,
+          "grade": "large"
+        },
+        {
+          "pairs": 64,
+          "min": 2.85,
+          "max": 2.88,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 2.11,
+          "max": 2.13,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.5,
+          "max": 1.52,
+          "grade": "fail"
+        },
+        null,
+        {
+          "pairs": 64,
+          "min": 1.52,
+          "max": 1.53,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 2.33,
+          "max": 2.36,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 3.48,
+          "max": 3.52,
+          "grade": "large"
+        },
+        {
+          "pairs": 64,
+          "min": 4.05,
+          "max": 4.08,
+          "grade": "large"
+        },
+        {
+          "pairs": 8,
+          "min": 2.51,
+          "max": 2.52,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 3.87,
+          "max": 3.88,
+          "grade": "large"
+        }
+      ]
+    },
+    {
+      "key": "70",
+      "label": "70",
+      "cells": [
+        {
+          "pairs": 8,
+          "min": 6.73,
+          "max": 6.78,
+          "grade": "aa"
+        },
+        {
+          "pairs": 8,
+          "min": 6.45,
+          "max": 6.49,
+          "grade": "aa"
+        },
+        {
+          "pairs": 64,
+          "min": 6.06,
+          "max": 6.14,
+          "grade": "aa"
+        },
+        {
+          "pairs": 64,
+          "min": 5.46,
+          "max": 5.52,
+          "grade": "aa"
+        },
+        {
+          "pairs": 64,
+          "min": 4.35,
+          "max": 4.41,
+          "grade": "large"
+        },
+        {
+          "pairs": 64,
+          "min": 3.21,
+          "max": 3.25,
+          "grade": "large"
+        },
+        {
+          "pairs": 64,
+          "min": 2.29,
+          "max": 2.32,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.52,
+          "max": 1.53,
+          "grade": "fail"
+        },
+        null,
+        {
+          "pairs": 64,
+          "min": 1.52,
+          "max": 1.55,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 2.28,
+          "max": 2.31,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 2.65,
+          "max": 2.68,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 3.82,
+          "max": 3.85,
+          "grade": "large"
+        },
+        {
+          "pairs": 8,
+          "min": 5.89,
+          "max": 5.93,
+          "grade": "aa"
+        }
+      ]
+    },
+    {
+      "key": "80",
+      "label": "80",
+      "cells": [
+        {
+          "pairs": 8,
+          "min": 10.33,
+          "max": 10.41,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 9.89,
+          "max": 9.97,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 9.29,
+          "max": 9.43,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 8.37,
+          "max": 8.47,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 6.66,
+          "max": 6.77,
+          "grade": "aa"
+        },
+        {
+          "pairs": 64,
+          "min": 4.93,
+          "max": 5,
+          "grade": "aa"
+        },
+        {
+          "pairs": 64,
+          "min": 3.51,
+          "max": 3.56,
+          "grade": "large"
+        },
+        {
+          "pairs": 64,
+          "min": 2.33,
+          "max": 2.36,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.52,
+          "max": 1.55,
+          "grade": "fail"
+        },
+        null,
+        {
+          "pairs": 64,
+          "min": 1.48,
+          "max": 1.51,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.72,
+          "max": 1.75,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 5.86,
+          "max": 5.91,
+          "grade": "aa"
+        },
+        {
+          "pairs": 8,
+          "min": 9.03,
+          "max": 9.11,
+          "grade": "aaa"
+        }
+      ]
+    },
+    {
+      "key": "90",
+      "label": "90",
+      "cells": [
+        {
+          "pairs": 8,
+          "min": 15.43,
+          "max": 15.55,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 14.78,
+          "max": 14.89,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 13.88,
+          "max": 14.08,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 12.5,
+          "max": 12.65,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 9.96,
+          "max": 10.11,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 7.36,
+          "max": 7.46,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 5.24,
+          "max": 5.32,
+          "grade": "aa"
+        },
+        {
+          "pairs": 64,
+          "min": 3.48,
+          "max": 3.52,
+          "grade": "large"
+        },
+        {
+          "pairs": 64,
+          "min": 2.28,
+          "max": 2.31,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.48,
+          "max": 1.51,
+          "grade": "fail"
+        },
+        null,
+        {
+          "pairs": 64,
+          "min": 1.16,
+          "max": 1.17,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 8.75,
+          "max": 8.82,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 13.5,
+          "max": 13.6,
+          "grade": "aaa"
+        }
+      ]
+    },
+    {
+      "key": "100",
+      "label": "100",
+      "cells": [
+        {
+          "pairs": 8,
+          "min": 17.96,
+          "max": 18.04,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 17.2,
+          "max": 17.27,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 16.15,
+          "max": 16.33,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 14.56,
+          "max": 14.67,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 11.59,
+          "max": 11.72,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 8.57,
+          "max": 8.65,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 64,
+          "min": 6.1,
+          "max": 6.17,
+          "grade": "aa"
+        },
+        {
+          "pairs": 64,
+          "min": 4.05,
+          "max": 4.08,
+          "grade": "large"
+        },
+        {
+          "pairs": 64,
+          "min": 2.65,
+          "max": 2.68,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.72,
+          "max": 1.75,
+          "grade": "fail"
+        },
+        {
+          "pairs": 64,
+          "min": 1.16,
+          "max": 1.17,
+          "grade": "fail"
+        },
+        null,
+        {
+          "pairs": 8,
+          "min": 10.19,
+          "max": 10.23,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 15.71,
+          "max": 15.78,
+          "grade": "aaa"
+        }
+      ]
+    },
+    {
+      "key": "gold",
+      "label": "Gold",
+      "cells": [
+        {
+          "pairs": 1,
+          "min": 1.76,
+          "max": 1.76,
+          "grade": "fail"
+        },
+        {
+          "pairs": 1,
+          "min": 1.69,
+          "max": 1.69,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.59,
+          "max": 1.6,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.43,
+          "max": 1.43,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.14,
+          "max": 1.15,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.18,
+          "max": 1.19,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.66,
+          "max": 1.67,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 2.51,
+          "max": 2.52,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 3.82,
+          "max": 3.85,
+          "grade": "large"
+        },
+        {
+          "pairs": 8,
+          "min": 5.86,
+          "max": 5.91,
+          "grade": "aa"
+        },
+        {
+          "pairs": 8,
+          "min": 8.75,
+          "max": 8.82,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 10.19,
+          "max": 10.23,
+          "grade": "aaa"
+        },
+        null,
+        {
+          "pairs": 1,
+          "min": 1.54,
+          "max": 1.54,
+          "grade": "fail"
+        }
+      ]
+    },
+    {
+      "key": "cream",
+      "label": "Cream",
+      "cells": [
+        {
+          "pairs": 1,
+          "min": 1.14,
+          "max": 1.14,
+          "grade": "fail"
+        },
+        {
+          "pairs": 1,
+          "min": 1.09,
+          "max": 1.09,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.03,
+          "max": 1.03,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.08,
+          "max": 1.08,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.35,
+          "max": 1.36,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 1.82,
+          "max": 1.83,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 2.56,
+          "max": 2.58,
+          "grade": "fail"
+        },
+        {
+          "pairs": 8,
+          "min": 3.87,
+          "max": 3.88,
+          "grade": "large"
+        },
+        {
+          "pairs": 8,
+          "min": 5.89,
+          "max": 5.93,
+          "grade": "aa"
+        },
+        {
+          "pairs": 8,
+          "min": 9.03,
+          "max": 9.11,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 13.5,
+          "max": 13.6,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 8,
+          "min": 15.71,
+          "max": 15.78,
+          "grade": "aaa"
+        },
+        {
+          "pairs": 1,
+          "min": 1.54,
+          "max": 1.54,
+          "grade": "fail"
+        },
+        null
+      ]
+    }
+  ]
+}

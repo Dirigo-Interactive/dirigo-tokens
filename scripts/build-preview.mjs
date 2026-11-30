@@ -23,21 +23,46 @@ const ink = (h) => (contrast(h, "#000000") > contrast(h, "#ffffff") ? "#000000" 
 const gray100 = prim.gray["100"].$value;
 const fmt = (n) => (Math.round(n * 100) / 100).toString();
 
-// Contrast-by-step table
-const steps = ["50", "60", "70", "80"];
-const parity =
-  `<table class="react-aria-Table parity"><caption class="di-sr-only">Contrast against white by step</caption><thead><tr><th class="react-aria-Column" scope="col">Step</th>` +
-  CATEGORY.map((f) => `<th class="react-aria-Column" scope="col">${NAMES[f]}</th>`).join("") +
-  `</tr></thead><tbody>` +
-  steps
-    .map(
-      (s) =>
-        `<tr class="react-aria-Row"><th class="react-aria-Cell" scope="row">${s}</th>` +
-        CATEGORY.map((f) => `<td class="react-aria-Cell">${fmt(contrast(prim[f][s].$value, "#ffffff"))}:1</td>`).join("") +
-        `</tr>`
-    )
-    .join("") +
-  `</tbody></table>`;
+// Contrast table by step. Each step stands for all eight colors at that step, so each cell
+// covers 64 color pairs (fewer for white, near-white, gold and cream). Every ramp shares one
+// lightness ladder, so the pairs in a cell differ by about 0.2:1 at most; the cell shows the
+// lowest. The build fails if the pairs in any cell ever land in different ratings.
+const STEPS = ["0", "5", "10", "20", "30", "40", "50", "60", "70", "80", "90", "100"];
+const colorsAt = (s) => (s === "0" || s === "5" ? [prim.gray[s].$value] : CATEGORY.map((f) => prim[f][s].$value));
+const rowsDef = [
+  ...STEPS.map((s) => ({ key: s, label: s === "0" ? "0 (white)" : s === "5" ? "5 (near-white)" : s, colors: colorsAt(s) })),
+  { key: "gold", label: "Gold", colors: [prim.gold.default.$value] },
+  { key: "cream", label: "Cream", colors: [prim.cream.default.$value] },
+];
+const rating = (r) => (r >= 7 ? ["aaa", "AAA"] : r >= 4.5 ? ["aa", "AA"] : r >= 3 ? ["large", "Large/UI"] : ["fail", "Fail"]);
+const matrixData = rowsDef.map((row) => ({
+  key: row.key, label: row.label, colors: row.colors,
+  cells: rowsDef.map((col) => {
+    if (row.key === col.key) return null;
+    const rs = row.colors.flatMap((x) => col.colors.map((y) => contrast(x, y)));
+    const min = Math.min(...rs), max = Math.max(...rs);
+    if (rating(min)[0] !== rating(max)[0]) throw new Error(`Step ${row.key} vs ${col.key}: color pairs land in different ratings`);
+    return { pairs: rs.length, min: Math.round(min * 100) / 100, max: Math.round(max * 100) / 100, grade: rating(min)[0] };
+  }),
+}));
+writeFileSync(join(root, "dist", "contrast-table.json"), JSON.stringify({ note: "Each cell covers every color pair at the two steps; min is the lowest ratio among them.", columns: rowsDef.map((r) => ({ key: r.key, colors: r.colors })), rows: matrixData.map(({ colors, ...r }) => r) }, null, 2));
+const hues = (colors) => `<span class="hues" aria-hidden="true">${colors.map((h) => `<span class="sw" style="background:${h}"></span>`).join("")}</span>`;
+const head = rowsDef.map((r) => `<th scope="col">${r.label}${hues(r.colors)}</th>`).join("");
+const body = matrixData
+  .map(
+    (r) =>
+      `<tr><th scope="row">${r.label}${hues(r.colors)}</th>` +
+      r.cells
+        .map((c) => {
+          if (!c) return `<td class="self">same step</td>`;
+          const [g, label] = rating(c.min);
+          return `<td data-grade="${g}"><strong>${c.min.toFixed(2)}</strong>${label}</td>`;
+        })
+        .join("") +
+      `</tr>`
+  )
+  .join("");
+const matrix = `<div class="matrix-wrap" tabindex="0" role="region" aria-labelledby="contrast-table"><table class="matrix"><caption class="di-sr-only">Lowest contrast ratio between any color at one step and any color at another. Each step includes all eight colors; gold and cream are listed at the end.</caption><thead><tr><th scope="col">Step</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 
 // Swatches for every primitive family except translucent ones.
 const TAG = { "figma (brand)": "brand", "print collateral": "print accent" };
@@ -73,9 +98,9 @@ const legend =
 
 const html = read("preview/template.html")
   .replace("{{STYLES}}", () => styles)
-  .replace("{{PARITY}}", () => parity)
   .replace("{{SWATCHES}}", () => swatches)
-  .replace("{{LEGEND}}", () => legend);
+  .replace("{{LEGEND}}", () => legend)
+  .replace("{{MATRIX}}", () => matrix);
 if (/\{\{[A-Z]+\}\}/.test(html)) throw new Error("Unfilled placeholder in preview template");
 writeFileSync(join(root, "preview.html"), html);
 console.log("Built preview.html");

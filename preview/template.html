@@ -15,6 +15,26 @@
 .themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(22rem,1fr));gap:var(--di-space-4)}
 .demo{background:var(--di-color-bg-canvas);color:var(--di-color-text-default);padding:var(--di-space-5);border-radius:var(--di-radius-lg);border:1px solid var(--di-color-border-subtle)}
 .row{display:flex;flex-wrap:wrap;gap:var(--di-space-3);margin-bottom:var(--di-space-4);align-items:center}
+.matrix-wrap{overflow-x:auto;margin-bottom:var(--di-space-6);border:1px solid var(--di-color-border-subtle);border-radius:var(--di-radius-md)}
+.matrix{border-collapse:collapse;font-size:var(--di-font-size-xs);min-width:100%}
+.matrix th,.matrix td{border:1px solid var(--di-color-border-subtle);padding:var(--di-space-1) var(--di-space-2);text-align:center;white-space:nowrap}
+.matrix thead th{background:var(--di-color-bg-subtle);font-weight:700;vertical-align:bottom}
+.matrix th[scope=row]{text-align:start;background:var(--di-color-bg-subtle);font-weight:700}
+.matrix .hues{display:flex;gap:2px;margin-top:3px}
+.matrix th[scope=row] .hues{margin-top:2px}
+.matrix .sw{display:inline-block;width:.5rem;height:.875rem;border-radius:1px;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .2)}
+.matrix td{min-width:4.75rem}
+.matrix td strong{display:block;font-size:var(--di-font-size-sm)}
+.matrix td[data-grade=aaa]{background:var(--di-color-success-bg)}
+.matrix td[data-grade=aa]{background:var(--di-color-info-bg)}
+.matrix td[data-grade=large]{background:var(--di-color-warning-bg)}
+.matrix td.self{color:var(--di-color-text-muted)}
+.grade{display:inline-block;font-weight:700;padding:0 .375rem;border-radius:999px;border:1px solid currentColor;font-size:var(--di-font-size-xs)}
+.grade[data-grade=aaa]{color:var(--di-color-success-fg);background:var(--di-color-success-bg)}
+.grade[data-grade=aa]{color:var(--di-color-info-fg);background:var(--di-color-info-bg)}
+.grade[data-grade=large]{color:var(--di-color-warning-fg);background:var(--di-color-warning-bg)}
+.grade[data-grade=fail]{color:var(--di-color-text-muted);background:var(--di-color-bg-canvas)}
+.grade-key{list-style:none;padding:0;display:grid;gap:var(--di-space-2);margin:0 0 var(--di-space-4)}
 .legend{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:var(--di-space-3);margin:0 0 var(--di-space-5)}
 .legend li{display:flex;align-items:center;gap:var(--di-space-2)}
 .muted{color:var(--di-color-text-muted);font-size:var(--di-font-size-sm)}
@@ -28,7 +48,12 @@
 </style></head><body><a class="di-skip-link" href="#main">Skip to content</a>
 <main id="main" class="wrap"><h1>Dirigo design tokens</h1>
 <p>Every ramp follows the same lightness ladder as blue, so a step number means the same contrast in every color. Blue 80 and Blue 90 are the brand colors.</p>
-<h2>Contrast against white, by step</h2><p>Each step has the same contrast in every color.</p>{{PARITY}}
+
+<h2 id="contrast-table">Contrast table</h2>
+<p>This table compares every color, not just grays. Each row and column is a step, and each step stands for all eight colors at that step (blue, purple, teal, green, yellow, orange, red and gray), shown by the small swatches in the headers. So the cell for 70 and 10 covers Blue 70 on Red 10, Teal 70 on Yellow 10, Gray 70 on Purple 10 and every other combination: 64 color pairs in each cell.</p>
+<p>That works because every ramp was built on the same lightness ladder. Across all the combinations in one cell, the ratios differ by no more than 0.2:1, and none of them crosses from one rating to another. Each cell shows the lowest ratio of the group, so it is safe to rely on. Steps 0 and 5 exist only as white and near-white. Gold and cream are single colors, measured against all eight colors at each step.</p>
+<ul class="grade-key"><li><span class="grade" data-grade="aaa">AAA</span> 7:1 and up: any text</li><li><span class="grade" data-grade="aa">AA</span> 4.5:1 and up: any text</li><li><span class="grade" data-grade="large">Large/UI</span> 3:1 and up: large text (24px, or 18.66px bold), icons, borders, focus rings</li><li><span class="grade" data-grade="fail">Fail</span> under 3:1: decoration only</li></ul>
+{{MATRIX}}
 <h2>Palette</h2>{{SWATCHES}}
 <h2>Overlays on PDF pages</h2><p>Each category has its own line style and a text label, so color is never the only cue. The stroke sits between a light and a dark halo, so it shows on white paper, photos and dark backgrounds alike. The focused box (Artifact) uses the two-tone focus ring. The second search hit is the current one.</p>{{LEGEND}}<div class="themes"><section class="demo" data-theme="light" aria-labelledby="p-l"><h3 id="p-l">Light theme</h3>
 <div class="di-page" role="img" aria-label="Sample PDF page with tag overlays: heading, figure, paragraph with search hits, table and an artifact">
