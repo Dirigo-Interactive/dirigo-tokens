@@ -1,5 +1,5 @@
 {
-  "$description": "Contrast pairs checked by scripts/check-contrast.mjs. kind=text needs 4.5:1 (7:1 in high-contrast); kind=ui needs 3:1 (4.5:1 in high-contrast).",
+  "$description": "Contrast pairs checked by scripts/check-contrast.mjs. kind=text needs 4.5:1 (7:1 in high-contrast); kind=ui needs 3:1 (4.5:1 in high-contrast); kind=halo needs 3:1 in every theme (overlay strokes sit between a light and a dark halo, so they stay visible on any page content). fg may be a literal hex (page text). 'over' composites a translucent bg onto that color first. The script also checks that the halo pair gives 3:1 against sample page colors.",
   "pairs": [
     {
       "fg": "text.default",
@@ -333,6 +333,154 @@
     {
       "fg": "text.muted",
       "bg": "accent.subtle",
+      "kind": "text"
+    },
+    {
+      "fg": "category.blue.onLabel",
+      "bg": "category.blue.label",
+      "kind": "text"
+    },
+    {
+      "fg": "category.blue.stroke",
+      "bg": "focus.haloLight",
+      "kind": "halo"
+    },
+    {
+      "fg": "category.blue.stroke",
+      "bg": "focus.haloDark",
+      "kind": "halo"
+    },
+    {
+      "fg": "category.purple.onLabel",
+      "bg": "category.purple.label",
+      "kind": "text"
+    },
+    {
+      "fg": "category.purple.stroke",
+      "bg": "focus.haloLight",
+      "kind": "halo"
+    },
+    {
+      "fg": "category.purple.stroke",
+      "bg": "focus.haloDark",
+      "kind": "halo"
+    },
+    {
+      "fg": "category.teal.onLabel",
+      "bg": "category.teal.label",
+      "kind": "text"
+    },
+    {
+      "fg": "category.teal.stroke",
+      "bg": "focus.haloLight",
+      "kind": "halo"
+    },
+    {
+      "fg": "category.teal.stroke",
+      "bg": "focus.haloDark",
+      "kind": "halo"
+    },
+    {
+      "fg": "category.green.onLabel",
+      "bg": "category.green.label",
+      "kind": "text"
+    },
+    {
+      "fg": "category.green.stroke",
+      "bg": "focus.haloLight",
+      "kind": "halo"
+    },
+    {
+      "fg": "category.green.stroke",
+      "bg": "focus.haloDark",
+      "kind": "halo"
+    },
+    {
+      "fg": "category.yellow.onLabel",
+      "bg": "category.yellow.label",
+      "kind": "text"
+    },
+    {
+      "fg": "category.yellow.stroke",
+      "bg": "focus.haloLight",
+      "kind": "halo"
+    },
+    {
+      "fg": "category.yellow.stroke",
+      "bg": "focus.haloDark",
+      "kind": "halo"
+    },
+    {
+      "fg": "category.orange.onLabel",
+      "bg": "category.orange.label",
+      "kind": "text"
+    },
+    {
+      "fg": "category.orange.stroke",
+      "bg": "focus.haloLight",
+      "kind": "halo"
+    },
+    {
+      "fg": "category.orange.stroke",
+      "bg": "focus.haloDark",
+      "kind": "halo"
+    },
+    {
+      "fg": "category.red.onLabel",
+      "bg": "category.red.label",
+      "kind": "text"
+    },
+    {
+      "fg": "category.red.stroke",
+      "bg": "focus.haloLight",
+      "kind": "halo"
+    },
+    {
+      "fg": "category.red.stroke",
+      "bg": "focus.haloDark",
+      "kind": "halo"
+    },
+    {
+      "fg": "category.gray.onLabel",
+      "bg": "category.gray.label",
+      "kind": "text"
+    },
+    {
+      "fg": "category.gray.stroke",
+      "bg": "focus.haloLight",
+      "kind": "halo"
+    },
+    {
+      "fg": "category.gray.stroke",
+      "bg": "focus.haloDark",
+      "kind": "halo"
+    },
+    {
+      "fg": "search.currentStroke",
+      "bg": "focus.haloLight",
+      "kind": "halo"
+    },
+    {
+      "fg": "search.currentStroke",
+      "bg": "focus.haloDark",
+      "kind": "halo"
+    },
+    {
+      "fg": "#000000",
+      "bg": "search.match",
+      "over": "#ffffff",
+      "kind": "text"
+    },
+    {
+      "fg": "#000000",
+      "bg": "search.current",
+      "over": "#ffffff",
+      "kind": "text"
+    },
+    {
+      "fg": "#000000",
+      "bg": "selection.page",
+      "over": "#ffffff",
       "kind": "text"
     }
   ]

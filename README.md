@@ -1,11 +1,8 @@
 # Dirigo design tokens
 
-Colour, type, spacing and component styles for Dirigo tools, built for
+Colour, type, spacing and component styles for Dirigo tools (pdffer first), built for
 React Aria Components and plain CSS. One web codebase covers browser, Electron and
 Capacitor, so one stylesheet covers all three.
-
-- Figma - https://www.figma.com/design/MHLUsIdASaOZJ0o24tFynL/DI-color-palettes-v2?node-id=0-1&t=WQON4LJDJ543ZU35-1
-- Blue80 is primary brand color
 
 ## What's here
 
@@ -19,13 +16,14 @@ Capacitor, so one stylesheet covers all three.
 | `css/base.css` | Fonts, body type, links, focus fallback, skip link, reduced motion, forced colors |
 | `css/components.css` | Styles for React Aria Components, keyed to their data attributes |
 | `fonts/` | Open Sans (OFL), the same files as the print collateral system |
-| `preview.html` | Palette with contrast ratios, and the components in all three themes |
+| `preview.html` | Palette, overlays on a sample PDF page, and components in all three themes. Rebuilt by `npm run build` |
+| `preview/template.html`, `scripts/build-preview.mjs` | Static demo markup and the script that fills in styles, swatches and contrast |
 
 ## Use it
 
 ```bash
-node scripts/build.mjs           # writes dist/tokens.css
-node scripts/check-contrast.mjs  # exits 1 on any failure; run it in CI
+npm run build                    # writes dist/tokens.css and preview.html
+npm run check                    # exits 1 on any failure; run it in CI
 ```
 
 ```js
@@ -63,6 +61,36 @@ Checkbox and Switch need a small inner element, as in the React Aria docs:
 <Switch><div className="indicator" />Auto-save</Switch>
 ```
 
+## Overlays on PDF pages
+
+pdffer draws on top of pages it doesn't control, so these tokens and classes handle unknown
+backgrounds:
+
+* **Categories:** eight hues (blue, purple, teal, green, yellow, orange, red, gray) for tag types,
+  reading order and, later, charts. Each has a `stroke` (step 60), a `label` background and an
+  `on-label` text color. Suggested mapping: heading blue, paragraph gray, figure purple,
+  table teal, list green, link orange, form field yellow, artifact or error red.
+* **Never color alone:** every category has its own line style (solid, dashed, dotted, double),
+  and boxes always carry a text label. Equal-lightness colors merge for people with color
+  blindness, so the label and line style are what make them distinguishable (WCAG 1.4.1).
+* **Halo edges:** strokes sit between a white outer halo and a dark inner halo. One of the two
+  always has at least 3:1 against whatever is on the page, and the stroke has 3:1 against both.
+* **Two-tone focus:** `.di-focus-on-content` (and focused `.di-overlay`) uses a light ring plus a
+  dark ring, so focus shows on thumbnails, photos and dark pages (WCAG 2.4.11 and 2.4.13).
+* **Search and selection:** `.di-search-hit` for matches, `[data-current]` for the current one,
+  and `::selection` in pdf.js's `.textLayer`. Black page text keeps 4.5:1 under all of them.
+* **Scrim:** modal backdrops use `--di-color-overlay-scrim`.
+
+```html
+<div class="di-overlay" data-category="purple" style="left:22px;top:84px;width:316px;height:116px">
+  <span class="di-overlay-label">Figure: aerial photo</span>
+  <span class="di-overlay-order">2</span>
+</div>
+```
+
+Add `data-selected` for the selected box and `data-line="dashed"` (etc.) to override a
+category's default line style.
+
 ## Themes
 
 The app follows the OS by default: dark mode, and "Increase contrast" on macOS and iOS.
@@ -80,8 +108,11 @@ from 44px to 32px tall. Keep at least 24px between targets (WCAG 2.5.8).
 
 ## Contrast rules the check enforces
 
-* Text pairs: 4.5:1 in light and dark, 7:1 in high contrast.
+* Text pairs: 4.5:1 in light and dark, 7:1 in high contrast. Translucent highlights are
+  composited onto white page paper before measuring.
 * UI pairs (borders, focus ring, control boundaries): 3:1 in light and dark, 4.5:1 in high contrast.
+* Halo pairs: overlay strokes need 3:1 against both halos, and the halo pair needs 3:1 against
+  sample page colors (white, mid gray, black, navy, yellow, green).
 * Disabled states are not checked (WCAG exempts them) but are kept readable.
 
 If you add a component that puts text on a new background, add the pair to
@@ -97,9 +128,11 @@ If you add a component that puts text on a new background, add the pair to
 * Red and yellow are less saturated than v1, to sit closer to blue. Green holds one hue instead of
   drifting toward teal. Grays are tinted slightly toward the navy hue.
 * Blue 100 is a little darker than in Figma so there is a real step after Blue 90.
+* Purple, teal and orange were added for overlay categories, on the same lightness ladder.
+* Translucent colors (scrim, search highlights, selection) live under `color.alpha` as 8-digit hex.
 * Gold (`#fcb700`) and cream (`#f5efe6`) are separate tokens taken from the print collateral system.
   The harmonized yellow ramp can't hold bright gold at a mid step, so gold lives on its own.
-* v1 values are recorded in git history and in the before/after table in `preview.html`.
+* v1 values are kept in git history.
 
 ## Brand rules carried over from print
 

@@ -112,6 +112,230 @@
         }
       }
     },
+    "purple": {
+      "10": {
+        "$type": "color",
+        "$value": "#f5f1fe",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.11,
+            "onGray100": 16.19,
+            "source": "category v3"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#ece4fc",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.23,
+            "onGray100": 14.63,
+            "source": "category v3"
+          }
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#d9c8fa",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.54,
+            "onGray100": 11.65,
+            "source": "category v3"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#c2a5f7",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.1,
+            "onGray100": 8.59,
+            "source": "category v3"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#aa83e9",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.94,
+            "onGray100": 6.11,
+            "source": "category v3"
+          }
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#8b64c7",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 4.43,
+            "onGray100": 4.07,
+            "source": "category v3"
+          }
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#6e46a7",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 6.78,
+            "onGray100": 2.65,
+            "source": "category v3"
+          }
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#502d7e",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 10.41,
+            "onGray100": 1.73,
+            "source": "category v3"
+          }
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#2f174e",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 15.52,
+            "onGray100": 1.16,
+            "source": "category v3"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#1c102f",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 18.03,
+            "onGray100": 1.0,
+            "source": "category v3"
+          }
+        }
+      }
+    },
+    "teal": {
+      "10": {
+        "$type": "color",
+        "$value": "#eaf6f6",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.1,
+            "onGray100": 16.29,
+            "source": "category v3"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#d5eced",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.23,
+            "onGray100": 14.61,
+            "source": "category v3"
+          }
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#a8d9db",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.54,
+            "onGray100": 11.66,
+            "source": "category v3"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#68c1c6",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.09,
+            "onGray100": 8.6,
+            "source": "category v3"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#17a7ad",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.93,
+            "onGray100": 6.14,
+            "source": "category v3"
+          }
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#04858b",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 4.44,
+            "onGray100": 4.06,
+            "source": "category v3"
+          }
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#08666a",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 6.73,
+            "onGray100": 2.67,
+            "source": "category v3"
+          }
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#04484b",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 10.33,
+            "onGray100": 1.74,
+            "source": "category v3"
+          }
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#03292b",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 15.49,
+            "onGray100": 1.16,
+            "source": "category v3"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#021a1b",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 18.01,
+            "onGray100": 1.0,
+            "source": "category v3"
+          }
+        }
+      }
+    },
     "green": {
       "10": {
         "$type": "color",
@@ -224,118 +448,6 @@
         }
       }
     },
-    "red": {
-      "10": {
-        "$type": "color",
-        "$value": "#fdf1ef",
-        "$extensions": {
-          "com.dirigo": {
-            "onWhite": 1.1,
-            "onGray100": 16.29,
-            "source": "harmonized v2"
-          }
-        }
-      },
-      "20": {
-        "$type": "color",
-        "$value": "#ffe1dd",
-        "$extensions": {
-          "com.dirigo": {
-            "onWhite": 1.23,
-            "onGray100": 14.62,
-            "source": "harmonized v2"
-          }
-        }
-      },
-      "30": {
-        "$type": "color",
-        "$value": "#fdc2bb",
-        "$extensions": {
-          "com.dirigo": {
-            "onWhite": 1.54,
-            "onGray100": 11.66,
-            "source": "harmonized v2"
-          }
-        }
-      },
-      "40": {
-        "$type": "color",
-        "$value": "#fe978d",
-        "$extensions": {
-          "com.dirigo": {
-            "onWhite": 2.09,
-            "onGray100": 8.59,
-            "source": "harmonized v2"
-          }
-        }
-      },
-      "50": {
-        "$type": "color",
-        "$value": "#f66a62",
-        "$extensions": {
-          "com.dirigo": {
-            "onWhite": 2.93,
-            "onGray100": 6.13,
-            "source": "harmonized v2"
-          }
-        }
-      },
-      "60": {
-        "$type": "color",
-        "$value": "#d24844",
-        "$extensions": {
-          "com.dirigo": {
-            "onWhite": 4.42,
-            "onGray100": 4.07,
-            "source": "harmonized v2"
-          }
-        }
-      },
-      "70": {
-        "$type": "color",
-        "$value": "#af2427",
-        "$extensions": {
-          "com.dirigo": {
-            "onWhite": 6.76,
-            "onGray100": 2.66,
-            "source": "harmonized v2"
-          }
-        }
-      },
-      "80": {
-        "$type": "color",
-        "$value": "#840813",
-        "$extensions": {
-          "com.dirigo": {
-            "onWhite": 10.37,
-            "onGray100": 1.74,
-            "source": "harmonized v2"
-          }
-        }
-      },
-      "90": {
-        "$type": "color",
-        "$value": "#510107",
-        "$extensions": {
-          "com.dirigo": {
-            "onWhite": 15.47,
-            "onGray100": 1.16,
-            "source": "harmonized v2"
-          }
-        }
-      },
-      "100": {
-        "$type": "color",
-        "$value": "#320707",
-        "$extensions": {
-          "com.dirigo": {
-            "onWhite": 17.96,
-            "onGray100": 1.0,
-            "source": "harmonized v2"
-          }
-        }
-      }
-    },
     "yellow": {
       "10": {
         "$type": "color",
@@ -442,6 +554,230 @@
         "$extensions": {
           "com.dirigo": {
             "onWhite": 18.04,
+            "onGray100": 1.0,
+            "source": "harmonized v2"
+          }
+        }
+      }
+    },
+    "orange": {
+      "10": {
+        "$type": "color",
+        "$value": "#fff1e4",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.11,
+            "onGray100": 16.24,
+            "source": "category v3"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#fee3cb",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.23,
+            "onGray100": 14.62,
+            "source": "category v3"
+          }
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#ffc496",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.55,
+            "onGray100": 11.64,
+            "source": "category v3"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#fc9c53",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.1,
+            "onGray100": 8.59,
+            "source": "category v3"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#e97816",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.93,
+            "onGray100": 6.14,
+            "source": "category v3"
+          }
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#c05b03",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 4.43,
+            "onGray100": 4.06,
+            "source": "category v3"
+          }
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#964304",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 6.77,
+            "onGray100": 2.66,
+            "source": "category v3"
+          }
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#6d2d02",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 10.36,
+            "onGray100": 1.74,
+            "source": "category v3"
+          }
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#431600",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 15.52,
+            "onGray100": 1.16,
+            "source": "category v3"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#2e0c00",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 17.97,
+            "onGray100": 1.0,
+            "source": "category v3"
+          }
+        }
+      }
+    },
+    "red": {
+      "10": {
+        "$type": "color",
+        "$value": "#fdf1ef",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.1,
+            "onGray100": 16.29,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#ffe1dd",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.23,
+            "onGray100": 14.62,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#fdc2bb",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 1.54,
+            "onGray100": 11.66,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#fe978d",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.09,
+            "onGray100": 8.59,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#f66a62",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 2.93,
+            "onGray100": 6.13,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#d24844",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 4.42,
+            "onGray100": 4.07,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#af2427",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 6.76,
+            "onGray100": 2.66,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#840813",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 10.37,
+            "onGray100": 1.74,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#510107",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 15.47,
+            "onGray100": 1.16,
+            "source": "harmonized v2"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#320707",
+        "$extensions": {
+          "com.dirigo": {
+            "onWhite": 17.96,
             "onGray100": 1.0,
             "source": "harmonized v2"
           }
@@ -608,6 +944,33 @@
             "source": "print collateral"
           }
         }
+      }
+    },
+    "alpha": {
+      "scrim": {
+        "$type": "color",
+        "$value": "#13171c99",
+        "$description": "Gray 100 at 60%. Modal backdrop, light theme."
+      },
+      "scrim-strong": {
+        "$type": "color",
+        "$value": "#000000b3",
+        "$description": "Black at 70%. Modal backdrop, dark theme."
+      },
+      "search-match": {
+        "$type": "color",
+        "$value": "#fbc9588c",
+        "$description": "Yellow 30 at 55%. Search hits on page text."
+      },
+      "search-current": {
+        "$type": "color",
+        "$value": "#fc9c53b3",
+        "$description": "Orange 40 at 70%. Current search hit."
+      },
+      "selection": {
+        "$type": "color",
+        "$value": "#3c77d159",
+        "$description": "Blue 60 at 35%. Selected text on the page."
       }
     }
   },
@@ -815,6 +1178,13 @@
           1
         ]
       }
+    }
+  },
+  "overlay": {
+    "fillMix": {
+      "$type": "dimension",
+      "$value": "14%",
+      "$description": "How much of the category color tints an overlay box fill. Dark theme overrides."
     }
   }
 }

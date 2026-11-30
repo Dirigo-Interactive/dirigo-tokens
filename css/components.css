@@ -295,7 +295,7 @@
   position: fixed; inset: 0; z-index: 100;
   display: grid; place-items: center;
   padding: var(--di-space-4);
-  background: rgb(0 0 0 / 0.5);
+  background: var(--di-color-overlay-scrim);
 }
 .react-aria-ModalOverlay[data-entering] { animation: di-fade-in var(--di-motion-duration-base); }
 .react-aria-ModalOverlay[data-exiting] { animation: di-fade-in var(--di-motion-duration-fast) reverse; }
@@ -412,6 +412,97 @@
 /* Brand accent rule (gold). Decorative only, never text. */
 .di-rule { height: 4px; border: 0; background: var(--di-color-highlight-default); margin: var(--di-space-5) 0; }
 
+/* ---------- Content overlays (drawn on top of PDF pages) ----------
+   Page content is unknown: white paper, scans, photos, dark covers. Every overlay edge is
+   a colored stroke between a light outer halo and a dark inner halo, so the box stays
+   visible on anything, and the stroke itself has 3:1 against both halos.
+   Color alone never identifies a category: each one has its own line style, and boxes
+   always carry a text label (WCAG 1.4.1). Suggested pdffer mapping:
+     heading=blue  paragraph=gray  figure=purple  table=teal  list=green
+     link=orange   form=yellow     artifact or error=red
+
+   <div class="di-overlay" data-category="purple" style="left:..;top:..;width:..;height:..">
+     <span class="di-overlay-label">Figure 3</span>
+   </div> */
+.di-overlay {
+  --di-overlay-stroke: var(--di-color-category-gray-stroke);
+  --di-overlay-label-bg: var(--di-color-category-gray-label);
+  --di-overlay-label-fg: var(--di-color-category-gray-on-label);
+  --di-overlay-line: solid;
+  position: absolute;
+  border: 2px var(--di-overlay-line) var(--di-overlay-stroke);
+  box-shadow: 0 0 0 1px var(--di-color-focus-halo-light), inset 0 0 0 1px var(--di-color-focus-halo-dark);
+  background: color-mix(in srgb, var(--di-overlay-stroke) var(--di-overlay-fill-mix), transparent);
+  border-radius: 2px;
+}
+.di-overlay[data-category="blue"]   { --di-overlay-stroke: var(--di-color-category-blue-stroke);   --di-overlay-label-bg: var(--di-color-category-blue-label);   --di-overlay-label-fg: var(--di-color-category-blue-on-label);   --di-overlay-line: solid; }
+.di-overlay[data-category="purple"] { --di-overlay-stroke: var(--di-color-category-purple-stroke); --di-overlay-label-bg: var(--di-color-category-purple-label); --di-overlay-label-fg: var(--di-color-category-purple-on-label); --di-overlay-line: dashed; }
+.di-overlay[data-category="teal"]   { --di-overlay-stroke: var(--di-color-category-teal-stroke);   --di-overlay-label-bg: var(--di-color-category-teal-label);   --di-overlay-label-fg: var(--di-color-category-teal-on-label);   --di-overlay-line: dotted; }
+.di-overlay[data-category="green"]  { --di-overlay-stroke: var(--di-color-category-green-stroke);  --di-overlay-label-bg: var(--di-color-category-green-label);  --di-overlay-label-fg: var(--di-color-category-green-on-label);  --di-overlay-line: double; border-width: 4px; }
+.di-overlay[data-category="yellow"] { --di-overlay-stroke: var(--di-color-category-yellow-stroke); --di-overlay-label-bg: var(--di-color-category-yellow-label); --di-overlay-label-fg: var(--di-color-category-yellow-on-label); --di-overlay-line: solid; }
+.di-overlay[data-category="orange"] { --di-overlay-stroke: var(--di-color-category-orange-stroke); --di-overlay-label-bg: var(--di-color-category-orange-label); --di-overlay-label-fg: var(--di-color-category-orange-on-label); --di-overlay-line: dotted; }
+.di-overlay[data-category="red"]    { --di-overlay-stroke: var(--di-color-category-red-stroke);    --di-overlay-label-bg: var(--di-color-category-red-label);    --di-overlay-label-fg: var(--di-color-category-red-on-label);    --di-overlay-line: dashed; }
+.di-overlay[data-category="gray"]   { --di-overlay-line: double; border-width: 4px; }
+/* An explicit line style wins over the category default. */
+.di-overlay[data-line="solid"]  { --di-overlay-line: solid; }
+.di-overlay[data-line="dashed"] { --di-overlay-line: dashed; }
+.di-overlay[data-line="dotted"] { --di-overlay-line: dotted; }
+.di-overlay[data-line="double"] { --di-overlay-line: double; border-width: 4px; }
+
+.di-overlay[data-selected] { --di-overlay-fill-mix: 28%; border-width: 3px; }
+.di-overlay[data-selected][data-line="double"],
+.di-overlay[data-selected][data-category="green"],
+.di-overlay[data-selected][data-category="gray"] { border-width: 5px; }
+
+.di-overlay-label {
+  position: absolute; left: -2px; bottom: 100%;
+  font-family: var(--di-font-family-sans);
+  margin-bottom: 2px;
+  padding: 0 var(--di-space-1);
+  font-size: var(--di-font-size-xs); font-weight: var(--di-font-weight-bold); line-height: 1.5;
+  white-space: nowrap;
+  color: var(--di-overlay-label-fg);
+  background: var(--di-overlay-label-bg);
+  border: 1px solid var(--di-color-focus-halo-light);
+  border-radius: 2px;
+}
+/* Reading order badge: <span class="di-overlay-order">3</span> inside an overlay. */
+.di-overlay-order {
+  position: absolute; top: -0.75rem; right: -0.75rem;
+  font-family: var(--di-font-family-sans);
+  min-width: 1.5rem; height: 1.5rem; padding: 0 0.25rem;
+  display: grid; place-items: center;
+  font-size: var(--di-font-size-xs); font-weight: var(--di-font-weight-bold);
+  color: var(--di-overlay-label-fg); background: var(--di-overlay-label-bg);
+  border: 2px solid var(--di-color-focus-halo-light);
+  border-radius: var(--di-radius-full);
+  box-shadow: 0 0 0 1px var(--di-color-focus-halo-dark);
+}
+
+/* Focus on page content (thumbnails, overlay boxes, the page canvas). Two tones so the ring
+   shows on any background: a light ring hugging the element, then a dark ring outside it. */
+.di-focus-on-content:focus-visible,
+.di-focus-on-content[data-focus-visible],
+.di-overlay:focus-visible,
+.di-overlay[data-focus-visible] {
+  outline: var(--di-size-focus-width) solid var(--di-color-focus-halo-dark);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--di-color-focus-halo-light), inset 0 0 0 1px var(--di-color-focus-halo-dark);
+}
+
+/* Search hits and text selection in the PDF text layer (pdf.js renders .textLayer). */
+.di-search-hit {
+  background: var(--di-color-search-match);
+  border-radius: 2px;
+}
+.di-search-hit[data-current] {
+  background: var(--di-color-search-current);
+  outline: 2px solid var(--di-color-search-current-stroke);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 4px var(--di-color-focus-halo-light);
+}
+.textLayer ::selection, .di-page ::selection { background: var(--di-color-selection-page); }
+
 @keyframes di-fade-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------- Windows High Contrast / forced colors ---------- */
@@ -431,6 +522,10 @@
   .react-aria-Row[data-selected] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
   .react-aria-Tab[data-selected] { border-bottom-color: Highlight; }
   .react-aria-ProgressBar .fill, .react-aria-Meter .fill { background: Highlight; }
+  .di-overlay { border-color: CanvasText; box-shadow: none; background: transparent; forced-color-adjust: none; }
+  .di-overlay-label, .di-overlay-order { color: CanvasText; background: Canvas; border-color: CanvasText; }
+  .di-search-hit { background: Mark; color: MarkText; forced-color-adjust: none; }
+  .di-search-hit[data-current] { outline-color: Highlight; }
   [data-focus-visible], .react-aria-Checkbox[data-focus-visible] .checkbox,
   .react-aria-Radio[data-focus-visible]::before, .react-aria-Switch[data-focus-visible] .indicator { outline-color: Highlight; }
 }

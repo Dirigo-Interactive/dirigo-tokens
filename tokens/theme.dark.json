@@ -112,6 +112,14 @@
       "ring": {
         "$type": "color",
         "$value": "{color.blue.40}"
+      },
+      "haloLight": {
+        "$type": "color",
+        "$value": "{color.gray.0}"
+      },
+      "haloDark": {
+        "$type": "color",
+        "$value": "{color.gray.100}"
       }
     },
     "success": {
@@ -225,6 +233,152 @@
         "$type": "color",
         "$value": "{color.gray.70}"
       }
+    },
+    "category": {
+      "blue": {
+        "stroke": {
+          "$type": "color",
+          "$value": "{color.blue.60}"
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{color.blue.40}"
+        },
+        "onLabel": {
+          "$type": "color",
+          "$value": "{color.gray.100}"
+        }
+      },
+      "purple": {
+        "stroke": {
+          "$type": "color",
+          "$value": "{color.purple.60}"
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{color.purple.40}"
+        },
+        "onLabel": {
+          "$type": "color",
+          "$value": "{color.gray.100}"
+        }
+      },
+      "teal": {
+        "stroke": {
+          "$type": "color",
+          "$value": "{color.teal.60}"
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{color.teal.40}"
+        },
+        "onLabel": {
+          "$type": "color",
+          "$value": "{color.gray.100}"
+        }
+      },
+      "green": {
+        "stroke": {
+          "$type": "color",
+          "$value": "{color.green.60}"
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{color.green.40}"
+        },
+        "onLabel": {
+          "$type": "color",
+          "$value": "{color.gray.100}"
+        }
+      },
+      "yellow": {
+        "stroke": {
+          "$type": "color",
+          "$value": "{color.yellow.60}"
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{color.yellow.40}"
+        },
+        "onLabel": {
+          "$type": "color",
+          "$value": "{color.gray.100}"
+        }
+      },
+      "orange": {
+        "stroke": {
+          "$type": "color",
+          "$value": "{color.orange.60}"
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{color.orange.40}"
+        },
+        "onLabel": {
+          "$type": "color",
+          "$value": "{color.gray.100}"
+        }
+      },
+      "red": {
+        "stroke": {
+          "$type": "color",
+          "$value": "{color.red.60}"
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{color.red.40}"
+        },
+        "onLabel": {
+          "$type": "color",
+          "$value": "{color.gray.100}"
+        }
+      },
+      "gray": {
+        "stroke": {
+          "$type": "color",
+          "$value": "{color.gray.60}"
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{color.gray.40}"
+        },
+        "onLabel": {
+          "$type": "color",
+          "$value": "{color.gray.100}"
+        }
+      }
+    },
+    "overlay": {
+      "scrim": {
+        "$type": "color",
+        "$value": "{color.alpha.scrim-strong}"
+      }
+    },
+    "search": {
+      "match": {
+        "$type": "color",
+        "$value": "{color.alpha.search-match}"
+      },
+      "current": {
+        "$type": "color",
+        "$value": "{color.alpha.search-current}"
+      },
+      "currentStroke": {
+        "$type": "color",
+        "$value": "{color.orange.60}"
+      }
+    },
+    "selection": {
+      "page": {
+        "$type": "color",
+        "$value": "{color.alpha.selection}"
+      }
+    }
+  },
+  "overlay": {
+    "fillMix": {
+      "$type": "dimension",
+      "$value": "22%"
     }
   }
 }
