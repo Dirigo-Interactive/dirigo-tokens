@@ -4,6 +4,8 @@ Colour, type, spacing and component styles for Dirigo tools (pdffer first), buil
 React Aria Components and plain CSS. One web codebase covers browser, Electron and
 Capacitor, so one stylesheet covers all three.
 
+- Figma: https://www.figma.com/design/MHLUsIdASaOZJ0o24tFynL/DI-color-palettes-v2?node-id=0-1&t=WQON4LJDJ543ZU35-1
+
 ## What's here
 
 | Path | What it is |
