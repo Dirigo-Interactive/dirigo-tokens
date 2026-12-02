@@ -179,6 +179,16 @@
 /* Select trigger */
 .react-aria-Select .react-aria-Button { justify-content: space-between; font-weight: var(--di-font-weight-regular); width: 100%; }
 .react-aria-SelectValue[data-placeholder] { color: var(--di-color-text-muted); }
+/* Icons inside buttons (chevrons, clear) keep their size when the label is long. */
+.react-aria-Button svg { flex: none; }
+
+/* SearchField: input and clear button side by side. The clear button is hidden while the
+   field is empty, and React Aria removes it from the tab order then too. */
+.react-aria-SearchField { display: grid; grid-template-columns: 1fr auto; gap: var(--di-space-1) var(--di-space-2); }
+.react-aria-SearchField > .react-aria-Label,
+.react-aria-SearchField > .react-aria-Text,
+.react-aria-SearchField > .react-aria-FieldError { grid-column: 1 / -1; }
+.react-aria-SearchField[data-empty] > .react-aria-Button { visibility: hidden; }
 
 /* ---------- Checkbox, Radio, Switch ---------- */
 .react-aria-Checkbox,
@@ -228,7 +238,11 @@
 .react-aria-Radio[data-disabled] { color: var(--di-color-disabled-fg); }
 .react-aria-Radio[data-disabled]::before { border-color: var(--di-color-disabled-border); background: var(--di-color-disabled-bg); }
 .react-aria-RadioGroup[data-orientation="horizontal"] > div,
-.react-aria-CheckboxGroup > div { display: flex; flex-wrap: wrap; gap: var(--di-space-4); }
+.react-aria-CheckboxGroup[data-orientation="horizontal"] > div { display: flex; flex-direction: row; flex-wrap: wrap; gap: var(--di-space-4); }
+/* Groups stack vertically by default, like RadioGroup. Pass data-orientation="horizontal"
+   to a CheckboxGroup for a row of short options. */
+.react-aria-RadioGroup > div,
+.react-aria-CheckboxGroup > div { display: flex; flex-direction: column; }
 
 /* Switch expects: <Switch><div className="indicator" />Label</Switch> */
 .react-aria-Switch .indicator {
@@ -351,6 +365,8 @@
 .react-aria-Column[data-allows-sorting] { cursor: default; }
 .react-aria-Cell { padding: var(--di-space-2) var(--di-space-3); border-bottom: var(--di-size-border-width) solid var(--di-color-border-subtle); }
 .react-aria-Row[data-hovered] { background: var(--di-color-bg-subtle); }
+/* Selection checkboxes: the row already sets the height. Keep a 32px target, above the 24px WCAG 2.5.8 minimum. */
+.react-aria-Table .react-aria-Checkbox { min-height: var(--di-size-target-compact); }
 .react-aria-Row[data-selected] {
   background: var(--di-color-accent-subtle);
   box-shadow: inset var(--di-size-focus-width) 0 0 var(--di-color-accent-default); /* edge bar, not color alone */
