@@ -373,6 +373,36 @@
 }
 .react-aria-Row[data-focus-visible], .react-aria-Cell[data-focus-visible] { outline-offset: calc(var(--di-size-focus-width) * -1); }
 
+/* ---------- Disclosure / DisclosureGroup (accordions, FAQs) ----------
+   Expects: <Disclosure><Heading><Button slot="trigger">Question</Button></Heading>
+   <DisclosurePanel>Answer</DisclosurePanel></Disclosure>. The chevron turns when open, and
+   React Aria sets aria-expanded, so the state is not shown by the icon alone. */
+.react-aria-Disclosure { border-bottom: var(--di-size-border-width) solid var(--di-color-border-subtle); }
+.react-aria-DisclosureGroup > .react-aria-Disclosure:first-child { border-top: var(--di-size-border-width) solid var(--di-color-border-subtle); }
+.react-aria-Disclosure .react-aria-Heading { margin: 0; font-size: inherit; }
+.react-aria-Disclosure .react-aria-Button[slot="trigger"] {
+  width: 100%; justify-content: space-between; gap: var(--di-space-3);
+  padding: var(--di-space-3) var(--di-space-2);
+  text-align: start; font-size: var(--di-font-size-lg); font-weight: var(--di-font-weight-semibold);
+  background: transparent; border-color: transparent; border-radius: var(--di-radius-sm);
+  color: var(--di-color-text-default);
+}
+.react-aria-Disclosure .react-aria-Button[slot="trigger"][data-hovered] { background: var(--di-color-bg-subtle); }
+.react-aria-Disclosure .react-aria-Button[slot="trigger"]::after {
+  content: ""; flex: none; width: 0.6rem; height: 0.6rem;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform var(--di-motion-duration-base) var(--di-motion-easing-standard);
+}
+.react-aria-Disclosure[data-expanded] .react-aria-Button[slot="trigger"]::after { transform: translateY(25%) rotate(-135deg); }
+.react-aria-DisclosurePanel > * { padding: 0 var(--di-space-2) var(--di-space-4); margin: 0; color: var(--di-color-text-default); }
+
+/* ---------- Breadcrumbs ---------- */
+.react-aria-Breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--di-space-2); list-style: none; margin: 0; padding: 0; font-size: var(--di-font-size-sm); }
+.react-aria-Breadcrumb { display: inline-flex; align-items: center; gap: var(--di-space-2); }
+/* Separator is decorative: the empty alt text keeps screen readers from announcing "slash". */
+.react-aria-Breadcrumb:not(:last-child)::after { content: "/"; content: "/" / ""; color: var(--di-color-text-muted); }
+
 /* ---------- Tooltip ---------- */
 .react-aria-Tooltip {
   max-width: 20rem;
