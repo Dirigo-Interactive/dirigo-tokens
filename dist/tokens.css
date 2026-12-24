@@ -118,6 +118,8 @@
   --di-radius-sm: 0.25rem;
   --di-radius-md: 0.375rem;
   --di-radius-lg: 0.75rem;
+  --di-radius-xl: 1.25rem;
+  --di-radius-2xl: 1.5rem;
   --di-radius-full: 9999px;
   --di-size-target-min: 2.75rem;
   --di-size-target-compact: 2rem;
@@ -127,6 +129,7 @@
   --di-size-border-strong: 2px;
   --di-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.08);
   --di-shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.12);
+  --di-shadow-card: 0 0.625rem 1.625rem rgb(10 61 134 / 0.1);
   --di-motion-duration-fast: 120ms;
   --di-motion-duration-base: 200ms;
   --di-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -156,6 +159,7 @@
   --di-color-border-default: var(--di-color-gray-60);
   --di-color-border-subtle: var(--di-color-gray-20);
   --di-color-border-strong: var(--di-color-gray-80);
+  --di-color-border-card: var(--di-color-blue-20);
   --di-color-accent-default: var(--di-color-blue-80);
   --di-color-accent-hover: var(--di-color-blue-90);
   --di-color-accent-pressed: var(--di-color-blue-100);
@@ -187,6 +191,9 @@
   --di-color-info-solid: var(--di-color-blue-80);
   --di-color-info-on-solid: var(--di-color-gray-0);
   --di-color-highlight-default: var(--di-color-gold-default);
+  --di-color-highlight-hover: var(--di-color-yellow-30);
+  --di-color-highlight-pressed: var(--di-color-yellow-40);
+  --di-color-highlight-on: var(--di-color-blue-100);
   --di-color-disabled-bg: var(--di-color-gray-10);
   --di-color-disabled-fg: var(--di-color-gray-60);
   --di-color-disabled-border: var(--di-color-gray-30);
@@ -219,6 +226,10 @@
   --di-color-search-current: var(--di-color-alpha-search-current);
   --di-color-search-current-stroke: var(--di-color-orange-60);
   --di-color-selection-page: var(--di-color-alpha-selection);
+  --di-color-band-brand: var(--di-color-blue-90);
+  --di-color-band-brand-raised: var(--di-color-blue-80);
+  --di-color-band-blue: var(--di-color-blue-70);
+  --di-color-band-blue-raised: var(--di-color-blue-80);
 }
 
 /* Dark theme: follows the OS unless the app sets data-theme on <html>. */
@@ -244,6 +255,7 @@
     --di-color-border-default: var(--di-color-gray-50);
     --di-color-border-subtle: var(--di-color-gray-80);
     --di-color-border-strong: var(--di-color-gray-20);
+    --di-color-border-card: var(--di-color-blue-80);
     --di-color-accent-default: var(--di-color-blue-40);
     --di-color-accent-hover: var(--di-color-blue-30);
     --di-color-accent-pressed: var(--di-color-blue-20);
@@ -275,6 +287,9 @@
     --di-color-info-solid: var(--di-color-blue-40);
     --di-color-info-on-solid: var(--di-color-gray-100);
     --di-color-highlight-default: var(--di-color-gold-default);
+    --di-color-highlight-hover: var(--di-color-yellow-30);
+    --di-color-highlight-pressed: var(--di-color-yellow-40);
+    --di-color-highlight-on: var(--di-color-blue-100);
     --di-color-disabled-bg: var(--di-color-gray-80);
     --di-color-disabled-fg: var(--di-color-gray-40);
     --di-color-disabled-border: var(--di-color-gray-70);
@@ -307,6 +322,10 @@
     --di-color-search-current: var(--di-color-alpha-search-current);
     --di-color-search-current-stroke: var(--di-color-orange-60);
     --di-color-selection-page: var(--di-color-alpha-selection);
+    --di-color-band-brand: var(--di-color-blue-90);
+    --di-color-band-brand-raised: var(--di-color-blue-80);
+    --di-color-band-blue: var(--di-color-blue-70);
+    --di-color-band-blue-raised: var(--di-color-blue-80);
     --di-overlay-fill-mix: 22%;
   }
 }
@@ -331,6 +350,7 @@
   --di-color-border-default: var(--di-color-gray-50);
   --di-color-border-subtle: var(--di-color-gray-80);
   --di-color-border-strong: var(--di-color-gray-20);
+  --di-color-border-card: var(--di-color-blue-80);
   --di-color-accent-default: var(--di-color-blue-40);
   --di-color-accent-hover: var(--di-color-blue-30);
   --di-color-accent-pressed: var(--di-color-blue-20);
@@ -362,6 +382,9 @@
   --di-color-info-solid: var(--di-color-blue-40);
   --di-color-info-on-solid: var(--di-color-gray-100);
   --di-color-highlight-default: var(--di-color-gold-default);
+  --di-color-highlight-hover: var(--di-color-yellow-30);
+  --di-color-highlight-pressed: var(--di-color-yellow-40);
+  --di-color-highlight-on: var(--di-color-blue-100);
   --di-color-disabled-bg: var(--di-color-gray-80);
   --di-color-disabled-fg: var(--di-color-gray-40);
   --di-color-disabled-border: var(--di-color-gray-70);
@@ -394,6 +417,10 @@
   --di-color-search-current: var(--di-color-alpha-search-current);
   --di-color-search-current-stroke: var(--di-color-orange-60);
   --di-color-selection-page: var(--di-color-alpha-selection);
+  --di-color-band-brand: var(--di-color-blue-90);
+  --di-color-band-brand-raised: var(--di-color-blue-80);
+  --di-color-band-blue: var(--di-color-blue-70);
+  --di-color-band-blue-raised: var(--di-color-blue-80);
   --di-overlay-fill-mix: 22%;
 }
 
@@ -420,6 +447,7 @@
     --di-color-border-default: var(--di-color-gray-100);
     --di-color-border-subtle: var(--di-color-gray-70);
     --di-color-border-strong: var(--di-color-gray-100);
+    --di-color-border-card: var(--di-color-gray-70);
     --di-color-accent-default: var(--di-color-blue-90);
     --di-color-accent-hover: var(--di-color-blue-100);
     --di-color-accent-pressed: var(--di-color-gray-100);
@@ -451,6 +479,9 @@
     --di-color-info-solid: var(--di-color-blue-90);
     --di-color-info-on-solid: var(--di-color-gray-0);
     --di-color-highlight-default: var(--di-color-gold-default);
+    --di-color-highlight-hover: var(--di-color-yellow-30);
+    --di-color-highlight-pressed: var(--di-color-yellow-40);
+    --di-color-highlight-on: var(--di-color-blue-100);
     --di-color-disabled-bg: var(--di-color-gray-10);
     --di-color-disabled-fg: var(--di-color-gray-70);
     --di-color-disabled-border: var(--di-color-gray-60);
@@ -483,6 +514,10 @@
     --di-color-search-current: var(--di-color-alpha-search-current);
     --di-color-search-current-stroke: var(--di-color-orange-60);
     --di-color-selection-page: var(--di-color-alpha-selection);
+    --di-color-band-brand: var(--di-color-blue-90);
+    --di-color-band-brand-raised: var(--di-color-blue-80);
+    --di-color-band-blue: var(--di-color-blue-80);
+    --di-color-band-blue-raised: var(--di-color-blue-90);
   }
 }
 [data-theme="high-contrast"] {
@@ -506,6 +541,7 @@
   --di-color-border-default: var(--di-color-gray-100);
   --di-color-border-subtle: var(--di-color-gray-70);
   --di-color-border-strong: var(--di-color-gray-100);
+  --di-color-border-card: var(--di-color-gray-70);
   --di-color-accent-default: var(--di-color-blue-90);
   --di-color-accent-hover: var(--di-color-blue-100);
   --di-color-accent-pressed: var(--di-color-gray-100);
@@ -537,6 +573,9 @@
   --di-color-info-solid: var(--di-color-blue-90);
   --di-color-info-on-solid: var(--di-color-gray-0);
   --di-color-highlight-default: var(--di-color-gold-default);
+  --di-color-highlight-hover: var(--di-color-yellow-30);
+  --di-color-highlight-pressed: var(--di-color-yellow-40);
+  --di-color-highlight-on: var(--di-color-blue-100);
   --di-color-disabled-bg: var(--di-color-gray-10);
   --di-color-disabled-fg: var(--di-color-gray-70);
   --di-color-disabled-border: var(--di-color-gray-60);
@@ -569,4 +608,70 @@
   --di-color-search-current: var(--di-color-alpha-search-current);
   --di-color-search-current-stroke: var(--di-color-orange-60);
   --di-color-selection-page: var(--di-color-alpha-selection);
+  --di-color-band-brand: var(--di-color-blue-90);
+  --di-color-band-brand-raised: var(--di-color-blue-80);
+  --di-color-band-blue: var(--di-color-blue-80);
+  --di-color-band-blue-raised: var(--di-color-blue-90);
+}
+
+/* Surfaces: dark bands in every theme. They replace the semantic tokens for everything
+   inside, so components work on them without on-dark variants. */
+[data-surface="brand"],
+[data-surface="blue"] {
+  color-scheme: dark;
+  --di-color-bg-canvas: var(--di-color-band-brand);
+  --di-color-bg-surface: var(--di-color-band-brand-raised);
+  --di-color-bg-subtle: var(--di-color-band-brand-raised);
+  --di-color-bg-sunken: var(--di-color-blue-100);
+  --di-color-bg-inverse: var(--di-color-gray-10);
+  --di-color-bg-warm: var(--di-color-band-brand-raised);
+  --di-color-text-default: var(--di-color-gray-0);
+  --di-color-text-muted: var(--di-color-blue-20);
+  --di-color-text-inverse: var(--di-color-gray-100);
+  --di-color-text-link: var(--di-color-gray-0);
+  --di-color-text-link-hover: var(--di-color-blue-20);
+  --di-color-text-on-accent: var(--di-color-gray-100);
+  --di-color-text-brand: var(--di-color-blue-20);
+  --di-color-text-disabled: var(--di-color-blue-40);
+  --di-color-border-default: var(--di-color-blue-40);
+  --di-color-border-subtle: var(--di-color-blue-60);
+  --di-color-border-strong: var(--di-color-gray-0);
+  --di-color-border-card: var(--di-color-blue-60);
+  --di-color-accent-default: var(--di-color-blue-30);
+  --di-color-accent-hover: var(--di-color-blue-20);
+  --di-color-accent-pressed: var(--di-color-blue-10);
+  --di-color-accent-subtle: var(--di-color-blue-80);
+  --di-color-accent-subtle-hover: var(--di-color-blue-90);
+  --di-color-accent-text: var(--di-color-gray-0);
+  --di-color-focus-ring: var(--di-color-gray-0);
+  --di-color-success-fg: var(--di-color-green-20);
+  --di-color-success-bg: var(--di-color-green-100);
+  --di-color-success-border: var(--di-color-green-30);
+  --di-color-success-solid: var(--di-color-green-40);
+  --di-color-success-on-solid: var(--di-color-gray-100);
+  --di-color-warning-fg: var(--di-color-yellow-20);
+  --di-color-warning-bg: var(--di-color-yellow-100);
+  --di-color-warning-border: var(--di-color-yellow-30);
+  --di-color-warning-solid: var(--di-color-gold-default);
+  --di-color-warning-on-solid: var(--di-color-gray-100);
+  --di-color-danger-fg: var(--di-color-red-20);
+  --di-color-danger-bg: var(--di-color-red-100);
+  --di-color-danger-border: var(--di-color-red-30);
+  --di-color-danger-solid: var(--di-color-red-40);
+  --di-color-danger-on-solid: var(--di-color-gray-100);
+  --di-color-danger-solid-hover: var(--di-color-red-30);
+  --di-color-info-fg: var(--di-color-blue-20);
+  --di-color-info-bg: var(--di-color-blue-100);
+  --di-color-info-border: var(--di-color-blue-30);
+  --di-color-info-solid: var(--di-color-blue-40);
+  --di-color-info-on-solid: var(--di-color-gray-100);
+  --di-color-disabled-bg: var(--di-color-blue-80);
+  --di-color-disabled-fg: var(--di-color-blue-40);
+  --di-color-disabled-border: var(--di-color-blue-60);
+}
+[data-surface="blue"] {
+  --di-color-bg-canvas: var(--di-color-band-blue);
+  --di-color-bg-surface: var(--di-color-band-blue-raised);
+  --di-color-bg-subtle: var(--di-color-band-blue-raised);
+  --di-color-bg-warm: var(--di-color-band-blue-raised);
 }

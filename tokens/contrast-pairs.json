@@ -1,5 +1,5 @@
 {
-  "$description": "Contrast pairs checked by scripts/check-contrast.mjs. kind=text needs 4.5:1 (7:1 in high-contrast); kind=ui needs 3:1 (4.5:1 in high-contrast); kind=halo needs 3:1 in every theme (overlay strokes sit between a light and a dark halo, so they stay visible on any page content). fg may be a literal hex (page text). 'over' composites a translucent bg onto that color first. The script also checks that the halo pair gives 3:1 against sample page colors.",
+  "$description": "Contrast pairs checked by scripts/check-contrast.mjs. kind=text needs 4.5:1 (7:1 in high-contrast); kind=ui needs 3:1 (4.5:1 in high-contrast); kind=halo needs 3:1 in every theme (overlay strokes sit between a light and a dark halo, so they stay visible on any page content). fg may be a literal hex (page text). 'over' composites a translucent bg onto that color first. The script also checks that the halo pair gives 3:1 against sample page colors. Each pair is checked again inside the brand and blue surfaces when a surface changes either color; surfaces=false skips that.",
   "pairs": [
     {
       "fg": "text.default",
@@ -318,7 +318,8 @@
       "themes": [
         "light",
         "high-contrast"
-      ]
+      ],
+      "surfaces": false
     },
     {
       "fg": "accent.text",
@@ -482,6 +483,41 @@
       "bg": "selection.page",
       "over": "#ffffff",
       "kind": "text"
+    },
+    {
+      "fg": "text.link",
+      "bg": "accent.subtle",
+      "kind": "text"
+    },
+    {
+      "fg": "text.brand",
+      "bg": "accent.subtle",
+      "kind": "text"
+    },
+    {
+      "fg": "highlight.on",
+      "bg": "highlight.default",
+      "kind": "text"
+    },
+    {
+      "fg": "highlight.on",
+      "bg": "highlight.hover",
+      "kind": "text"
+    },
+    {
+      "fg": "highlight.on",
+      "bg": "highlight.pressed",
+      "kind": "text"
+    },
+    {
+      "fg": "accent.default",
+      "bg": "accent.subtle",
+      "kind": "ui"
+    },
+    {
+      "fg": "border.default",
+      "bg": "accent.subtle",
+      "kind": "ui"
     }
   ]
 }

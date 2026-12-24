@@ -80,6 +80,11 @@
       "strong": {
         "$type": "color",
         "$value": "{color.gray.20}"
+      },
+      "card": {
+        "$type": "color",
+        "$value": "{color.blue.80}",
+        "$description": "Edge of cards and panels. Decorative in light and dark"
       }
     },
     "accent": {
@@ -218,6 +223,19 @@
       "default": {
         "$type": "color",
         "$value": "{color.gold.default}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.yellow.30}"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{color.yellow.40}"
+      },
+      "on": {
+        "$type": "color",
+        "$value": "{color.blue.100}",
+        "$description": "Text and icons on a gold fill"
       }
     },
     "disabled": {
@@ -372,6 +390,28 @@
       "page": {
         "$type": "color",
         "$value": "{color.alpha.selection}"
+      }
+    },
+    "band": {
+      "brand": {
+        "$type": "color",
+        "$value": "{color.blue.90}",
+        "$description": "Navy band. Stays dark in every theme"
+      },
+      "brandRaised": {
+        "$type": "color",
+        "$value": "{color.blue.80}",
+        "$description": "Cards on the navy band"
+      },
+      "blue": {
+        "$type": "color",
+        "$value": "{color.blue.70}",
+        "$description": "Blue band, for the closing call to action"
+      },
+      "blueRaised": {
+        "$type": "color",
+        "$value": "{color.blue.80}",
+        "$description": "Cards on the blue band"
       }
     }
   },

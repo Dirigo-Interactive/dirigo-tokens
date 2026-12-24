@@ -14,7 +14,7 @@ base = base.replace(/url\("\.\.\/fonts\/([^"]+)\.woff"\)/g, (_, name) => {
   const b64 = readFileSync(join(root, "fonts", `${name}.woff`)).toString("base64");
   return `url(data:font/woff;base64,${b64})`;
 });
-const styles = [read("dist/tokens.css"), base, read("css/components.css")].join("\n");
+const styles = [read("dist/tokens.css"), base, read("css/components.css"), read("css/content.css")].join("\n");
 
 const NAMES = { blue: "Blue", purple: "Purple", teal: "Teal", green: "Green", yellow: "Yellow", orange: "Orange", red: "Red", gray: "Gray", gold: "Gold", cream: "Cream" };
 const CATEGORY = ["blue", "purple", "teal", "green", "yellow", "orange", "red", "gray"];
@@ -96,9 +96,25 @@ const legend =
   ).join("") +
   `</ul>`;
 
+// Content components in each theme, on the page and on both dark bands.
+const contentDemo = (theme, name) => {
+  const block = (surface) => {
+    const id = `c-${theme}-${surface}`;
+    return `<div data-surface="${surface}" class="surface"><p class="di-eyebrow">Small label</p><h4 class="di-section-title" id="${id}">${surface[0].toUpperCase()}${surface.slice(1)} surface</h4>
+<p class="di-section-lead">Lead text with a <a href="#${id}">plain link</a>.</p>
+<div class="di-actions"><a class="di-btn" data-variant="gold" href="#${id}">Main action</a><a class="di-btn" data-variant="outline" href="#${id}">Second action</a></div>
+<ul class="di-card-grid"><li class="di-card"><div class="di-card-body"><div class="di-card-text"><h5 class="di-card-title">Card</h5><p>Text on a card.</p></div></div></li></ul>
+<ol class="di-steps"><li><span class="di-step-num" aria-hidden="true">1</span><div class="di-step-body"><h5 class="di-item-title">First step</h5><p>What happens.</p></div></li><li><span class="di-step-num" aria-hidden="true">2</span><div class="di-step-body"><h5 class="di-item-title">Second step</h5><p>What happens next.</p></div></li></ol>
+<div class="di-notice" data-tone="success"><strong>Saved.</strong> Status colors work here too.</div></div>`;
+  };
+  return `<section class="demo" data-theme="${theme}" aria-labelledby="ct-${theme}"><h3 id="ct-${theme}">${name}</h3>${["canvas", "tint", "brand", "blue"].map(block).join("")}</section>`;
+};
+const content = `<div class="themes">${contentDemo("light", "Light")}${contentDemo("dark", "Dark")}${contentDemo("high-contrast", "High contrast")}</div>`;
+
 const html = read("preview/template.html")
   .replace("{{STYLES}}", () => styles)
   .replace("{{SWATCHES}}", () => swatches)
+  .replace("{{CONTENT}}", () => content)
   .replace("{{LEGEND}}", () => legend)
   .replace("{{MATRIX}}", () => matrix);
 if (/\{\{[A-Z]+\}\}/.test(html)) throw new Error("Unfilled placeholder in preview template");

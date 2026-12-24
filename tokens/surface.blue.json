@@ -1,0 +1,23 @@
+{
+  "$description": "Overrides inside [data-surface=\"blue\"], on top of surface.brand.json.",
+  "color": {
+    "bg": {
+      "canvas": {
+        "$type": "color",
+        "$value": "{color.band.blue}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{color.band.blueRaised}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.band.blueRaised}"
+      },
+      "warm": {
+        "$type": "color",
+        "$value": "{color.band.blueRaised}"
+      }
+    }
+  }
+}

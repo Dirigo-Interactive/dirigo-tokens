@@ -120,6 +120,8 @@
   --di-radius-sm: 0.25rem;
   --di-radius-md: 0.375rem;
   --di-radius-lg: 0.75rem;
+  --di-radius-xl: 1.25rem;
+  --di-radius-2xl: 1.5rem;
   --di-radius-full: 9999px;
   --di-size-target-min: 2.75rem;
   --di-size-target-compact: 2rem;
@@ -129,6 +131,7 @@
   --di-size-border-strong: 2px;
   --di-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.08);
   --di-shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.12);
+  --di-shadow-card: 0 0.625rem 1.625rem rgb(10 61 134 / 0.1);
   --di-motion-duration-fast: 120ms;
   --di-motion-duration-base: 200ms;
   --di-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -158,6 +161,7 @@
   --di-color-border-default: var(--di-color-gray-60);
   --di-color-border-subtle: var(--di-color-gray-20);
   --di-color-border-strong: var(--di-color-gray-80);
+  --di-color-border-card: var(--di-color-blue-20);
   --di-color-accent-default: var(--di-color-blue-80);
   --di-color-accent-hover: var(--di-color-blue-90);
   --di-color-accent-pressed: var(--di-color-blue-100);
@@ -189,6 +193,9 @@
   --di-color-info-solid: var(--di-color-blue-80);
   --di-color-info-on-solid: var(--di-color-gray-0);
   --di-color-highlight-default: var(--di-color-gold-default);
+  --di-color-highlight-hover: var(--di-color-yellow-30);
+  --di-color-highlight-pressed: var(--di-color-yellow-40);
+  --di-color-highlight-on: var(--di-color-blue-100);
   --di-color-disabled-bg: var(--di-color-gray-10);
   --di-color-disabled-fg: var(--di-color-gray-60);
   --di-color-disabled-border: var(--di-color-gray-30);
@@ -221,6 +228,10 @@
   --di-color-search-current: var(--di-color-alpha-search-current);
   --di-color-search-current-stroke: var(--di-color-orange-60);
   --di-color-selection-page: var(--di-color-alpha-selection);
+  --di-color-band-brand: var(--di-color-blue-90);
+  --di-color-band-brand-raised: var(--di-color-blue-80);
+  --di-color-band-blue: var(--di-color-blue-70);
+  --di-color-band-blue-raised: var(--di-color-blue-80);
 }
 
 /* Dark theme: follows the OS unless the app sets data-theme on <html>. */
@@ -246,6 +257,7 @@
     --di-color-border-default: var(--di-color-gray-50);
     --di-color-border-subtle: var(--di-color-gray-80);
     --di-color-border-strong: var(--di-color-gray-20);
+    --di-color-border-card: var(--di-color-blue-80);
     --di-color-accent-default: var(--di-color-blue-40);
     --di-color-accent-hover: var(--di-color-blue-30);
     --di-color-accent-pressed: var(--di-color-blue-20);
@@ -277,6 +289,9 @@
     --di-color-info-solid: var(--di-color-blue-40);
     --di-color-info-on-solid: var(--di-color-gray-100);
     --di-color-highlight-default: var(--di-color-gold-default);
+    --di-color-highlight-hover: var(--di-color-yellow-30);
+    --di-color-highlight-pressed: var(--di-color-yellow-40);
+    --di-color-highlight-on: var(--di-color-blue-100);
     --di-color-disabled-bg: var(--di-color-gray-80);
     --di-color-disabled-fg: var(--di-color-gray-40);
     --di-color-disabled-border: var(--di-color-gray-70);
@@ -309,6 +324,10 @@
     --di-color-search-current: var(--di-color-alpha-search-current);
     --di-color-search-current-stroke: var(--di-color-orange-60);
     --di-color-selection-page: var(--di-color-alpha-selection);
+    --di-color-band-brand: var(--di-color-blue-90);
+    --di-color-band-brand-raised: var(--di-color-blue-80);
+    --di-color-band-blue: var(--di-color-blue-70);
+    --di-color-band-blue-raised: var(--di-color-blue-80);
     --di-overlay-fill-mix: 22%;
   }
 }
@@ -333,6 +352,7 @@
   --di-color-border-default: var(--di-color-gray-50);
   --di-color-border-subtle: var(--di-color-gray-80);
   --di-color-border-strong: var(--di-color-gray-20);
+  --di-color-border-card: var(--di-color-blue-80);
   --di-color-accent-default: var(--di-color-blue-40);
   --di-color-accent-hover: var(--di-color-blue-30);
   --di-color-accent-pressed: var(--di-color-blue-20);
@@ -364,6 +384,9 @@
   --di-color-info-solid: var(--di-color-blue-40);
   --di-color-info-on-solid: var(--di-color-gray-100);
   --di-color-highlight-default: var(--di-color-gold-default);
+  --di-color-highlight-hover: var(--di-color-yellow-30);
+  --di-color-highlight-pressed: var(--di-color-yellow-40);
+  --di-color-highlight-on: var(--di-color-blue-100);
   --di-color-disabled-bg: var(--di-color-gray-80);
   --di-color-disabled-fg: var(--di-color-gray-40);
   --di-color-disabled-border: var(--di-color-gray-70);
@@ -396,6 +419,10 @@
   --di-color-search-current: var(--di-color-alpha-search-current);
   --di-color-search-current-stroke: var(--di-color-orange-60);
   --di-color-selection-page: var(--di-color-alpha-selection);
+  --di-color-band-brand: var(--di-color-blue-90);
+  --di-color-band-brand-raised: var(--di-color-blue-80);
+  --di-color-band-blue: var(--di-color-blue-70);
+  --di-color-band-blue-raised: var(--di-color-blue-80);
   --di-overlay-fill-mix: 22%;
 }
 
@@ -422,6 +449,7 @@
     --di-color-border-default: var(--di-color-gray-100);
     --di-color-border-subtle: var(--di-color-gray-70);
     --di-color-border-strong: var(--di-color-gray-100);
+    --di-color-border-card: var(--di-color-gray-70);
     --di-color-accent-default: var(--di-color-blue-90);
     --di-color-accent-hover: var(--di-color-blue-100);
     --di-color-accent-pressed: var(--di-color-gray-100);
@@ -453,6 +481,9 @@
     --di-color-info-solid: var(--di-color-blue-90);
     --di-color-info-on-solid: var(--di-color-gray-0);
     --di-color-highlight-default: var(--di-color-gold-default);
+    --di-color-highlight-hover: var(--di-color-yellow-30);
+    --di-color-highlight-pressed: var(--di-color-yellow-40);
+    --di-color-highlight-on: var(--di-color-blue-100);
     --di-color-disabled-bg: var(--di-color-gray-10);
     --di-color-disabled-fg: var(--di-color-gray-70);
     --di-color-disabled-border: var(--di-color-gray-60);
@@ -485,6 +516,10 @@
     --di-color-search-current: var(--di-color-alpha-search-current);
     --di-color-search-current-stroke: var(--di-color-orange-60);
     --di-color-selection-page: var(--di-color-alpha-selection);
+    --di-color-band-brand: var(--di-color-blue-90);
+    --di-color-band-brand-raised: var(--di-color-blue-80);
+    --di-color-band-blue: var(--di-color-blue-80);
+    --di-color-band-blue-raised: var(--di-color-blue-90);
   }
 }
 [data-theme="high-contrast"] {
@@ -508,6 +543,7 @@
   --di-color-border-default: var(--di-color-gray-100);
   --di-color-border-subtle: var(--di-color-gray-70);
   --di-color-border-strong: var(--di-color-gray-100);
+  --di-color-border-card: var(--di-color-gray-70);
   --di-color-accent-default: var(--di-color-blue-90);
   --di-color-accent-hover: var(--di-color-blue-100);
   --di-color-accent-pressed: var(--di-color-gray-100);
@@ -539,6 +575,9 @@
   --di-color-info-solid: var(--di-color-blue-90);
   --di-color-info-on-solid: var(--di-color-gray-0);
   --di-color-highlight-default: var(--di-color-gold-default);
+  --di-color-highlight-hover: var(--di-color-yellow-30);
+  --di-color-highlight-pressed: var(--di-color-yellow-40);
+  --di-color-highlight-on: var(--di-color-blue-100);
   --di-color-disabled-bg: var(--di-color-gray-10);
   --di-color-disabled-fg: var(--di-color-gray-70);
   --di-color-disabled-border: var(--di-color-gray-60);
@@ -571,6 +610,72 @@
   --di-color-search-current: var(--di-color-alpha-search-current);
   --di-color-search-current-stroke: var(--di-color-orange-60);
   --di-color-selection-page: var(--di-color-alpha-selection);
+  --di-color-band-brand: var(--di-color-blue-90);
+  --di-color-band-brand-raised: var(--di-color-blue-80);
+  --di-color-band-blue: var(--di-color-blue-80);
+  --di-color-band-blue-raised: var(--di-color-blue-90);
+}
+
+/* Surfaces: dark bands in every theme. They replace the semantic tokens for everything
+   inside, so components work on them without on-dark variants. */
+[data-surface="brand"],
+[data-surface="blue"] {
+  color-scheme: dark;
+  --di-color-bg-canvas: var(--di-color-band-brand);
+  --di-color-bg-surface: var(--di-color-band-brand-raised);
+  --di-color-bg-subtle: var(--di-color-band-brand-raised);
+  --di-color-bg-sunken: var(--di-color-blue-100);
+  --di-color-bg-inverse: var(--di-color-gray-10);
+  --di-color-bg-warm: var(--di-color-band-brand-raised);
+  --di-color-text-default: var(--di-color-gray-0);
+  --di-color-text-muted: var(--di-color-blue-20);
+  --di-color-text-inverse: var(--di-color-gray-100);
+  --di-color-text-link: var(--di-color-gray-0);
+  --di-color-text-link-hover: var(--di-color-blue-20);
+  --di-color-text-on-accent: var(--di-color-gray-100);
+  --di-color-text-brand: var(--di-color-blue-20);
+  --di-color-text-disabled: var(--di-color-blue-40);
+  --di-color-border-default: var(--di-color-blue-40);
+  --di-color-border-subtle: var(--di-color-blue-60);
+  --di-color-border-strong: var(--di-color-gray-0);
+  --di-color-border-card: var(--di-color-blue-60);
+  --di-color-accent-default: var(--di-color-blue-30);
+  --di-color-accent-hover: var(--di-color-blue-20);
+  --di-color-accent-pressed: var(--di-color-blue-10);
+  --di-color-accent-subtle: var(--di-color-blue-80);
+  --di-color-accent-subtle-hover: var(--di-color-blue-90);
+  --di-color-accent-text: var(--di-color-gray-0);
+  --di-color-focus-ring: var(--di-color-gray-0);
+  --di-color-success-fg: var(--di-color-green-20);
+  --di-color-success-bg: var(--di-color-green-100);
+  --di-color-success-border: var(--di-color-green-30);
+  --di-color-success-solid: var(--di-color-green-40);
+  --di-color-success-on-solid: var(--di-color-gray-100);
+  --di-color-warning-fg: var(--di-color-yellow-20);
+  --di-color-warning-bg: var(--di-color-yellow-100);
+  --di-color-warning-border: var(--di-color-yellow-30);
+  --di-color-warning-solid: var(--di-color-gold-default);
+  --di-color-warning-on-solid: var(--di-color-gray-100);
+  --di-color-danger-fg: var(--di-color-red-20);
+  --di-color-danger-bg: var(--di-color-red-100);
+  --di-color-danger-border: var(--di-color-red-30);
+  --di-color-danger-solid: var(--di-color-red-40);
+  --di-color-danger-on-solid: var(--di-color-gray-100);
+  --di-color-danger-solid-hover: var(--di-color-red-30);
+  --di-color-info-fg: var(--di-color-blue-20);
+  --di-color-info-bg: var(--di-color-blue-100);
+  --di-color-info-border: var(--di-color-blue-30);
+  --di-color-info-solid: var(--di-color-blue-40);
+  --di-color-info-on-solid: var(--di-color-gray-100);
+  --di-color-disabled-bg: var(--di-color-blue-80);
+  --di-color-disabled-fg: var(--di-color-blue-40);
+  --di-color-disabled-border: var(--di-color-blue-60);
+}
+[data-surface="blue"] {
+  --di-color-bg-canvas: var(--di-color-band-blue);
+  --di-color-bg-surface: var(--di-color-band-blue-raised);
+  --di-color-bg-subtle: var(--di-color-band-blue-raised);
+  --di-color-bg-warm: var(--di-color-band-blue-raised);
 }
 
 /* Dirigo base styles. Load after dist/tokens.css and before components.css. */
@@ -843,6 +948,16 @@ a:hover { color: var(--di-color-text-link-hover); text-decoration-thickness: 2px
 /* Select trigger */
 .react-aria-Select .react-aria-Button { justify-content: space-between; font-weight: var(--di-font-weight-regular); width: 100%; }
 .react-aria-SelectValue[data-placeholder] { color: var(--di-color-text-muted); }
+/* Icons inside buttons (chevrons, clear) keep their size when the label is long. */
+.react-aria-Button svg { flex: none; }
+
+/* SearchField: input and clear button side by side. The clear button is hidden while the
+   field is empty, and React Aria removes it from the tab order then too. */
+.react-aria-SearchField { display: grid; grid-template-columns: 1fr auto; gap: var(--di-space-1) var(--di-space-2); }
+.react-aria-SearchField > .react-aria-Label,
+.react-aria-SearchField > .react-aria-Text,
+.react-aria-SearchField > .react-aria-FieldError { grid-column: 1 / -1; }
+.react-aria-SearchField[data-empty] > .react-aria-Button { visibility: hidden; }
 
 /* ---------- Checkbox, Radio, Switch ---------- */
 .react-aria-Checkbox,
@@ -892,7 +1007,11 @@ a:hover { color: var(--di-color-text-link-hover); text-decoration-thickness: 2px
 .react-aria-Radio[data-disabled] { color: var(--di-color-disabled-fg); }
 .react-aria-Radio[data-disabled]::before { border-color: var(--di-color-disabled-border); background: var(--di-color-disabled-bg); }
 .react-aria-RadioGroup[data-orientation="horizontal"] > div,
-.react-aria-CheckboxGroup > div { display: flex; flex-wrap: wrap; gap: var(--di-space-4); }
+.react-aria-CheckboxGroup[data-orientation="horizontal"] > div { display: flex; flex-direction: row; flex-wrap: wrap; gap: var(--di-space-4); }
+/* Groups stack vertically by default, like RadioGroup. Pass data-orientation="horizontal"
+   to a CheckboxGroup for a row of short options. */
+.react-aria-RadioGroup > div,
+.react-aria-CheckboxGroup > div { display: flex; flex-direction: column; }
 
 /* Switch expects: <Switch><div className="indicator" />Label</Switch> */
 .react-aria-Switch .indicator {
@@ -1015,11 +1134,43 @@ a:hover { color: var(--di-color-text-link-hover); text-decoration-thickness: 2px
 .react-aria-Column[data-allows-sorting] { cursor: default; }
 .react-aria-Cell { padding: var(--di-space-2) var(--di-space-3); border-bottom: var(--di-size-border-width) solid var(--di-color-border-subtle); }
 .react-aria-Row[data-hovered] { background: var(--di-color-bg-subtle); }
+/* Selection checkboxes: the row already sets the height. Keep a 32px target, above the 24px WCAG 2.5.8 minimum. */
+.react-aria-Table .react-aria-Checkbox { min-height: var(--di-size-target-compact); }
 .react-aria-Row[data-selected] {
   background: var(--di-color-accent-subtle);
   box-shadow: inset var(--di-size-focus-width) 0 0 var(--di-color-accent-default); /* edge bar, not color alone */
 }
 .react-aria-Row[data-focus-visible], .react-aria-Cell[data-focus-visible] { outline-offset: calc(var(--di-size-focus-width) * -1); }
+
+/* ---------- Disclosure / DisclosureGroup (accordions, FAQs) ----------
+   Expects: <Disclosure><Heading><Button slot="trigger">Question</Button></Heading>
+   <DisclosurePanel>Answer</DisclosurePanel></Disclosure>. The chevron turns when open, and
+   React Aria sets aria-expanded, so the state is not shown by the icon alone. */
+.react-aria-Disclosure { border-bottom: var(--di-size-border-width) solid var(--di-color-border-subtle); }
+.react-aria-DisclosureGroup > .react-aria-Disclosure:first-child { border-top: var(--di-size-border-width) solid var(--di-color-border-subtle); }
+.react-aria-Disclosure .react-aria-Heading { margin: 0; font-size: inherit; }
+.react-aria-Disclosure .react-aria-Button[slot="trigger"] {
+  width: 100%; justify-content: space-between; gap: var(--di-space-3);
+  padding: var(--di-space-3) var(--di-space-2);
+  text-align: start; font-size: var(--di-font-size-lg); font-weight: var(--di-font-weight-semibold);
+  background: transparent; border-color: transparent; border-radius: var(--di-radius-sm);
+  color: var(--di-color-text-default);
+}
+.react-aria-Disclosure .react-aria-Button[slot="trigger"][data-hovered] { background: var(--di-color-bg-subtle); }
+.react-aria-Disclosure .react-aria-Button[slot="trigger"]::after {
+  content: ""; flex: none; width: 0.6rem; height: 0.6rem;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform var(--di-motion-duration-base) var(--di-motion-easing-standard);
+}
+.react-aria-Disclosure[data-expanded] .react-aria-Button[slot="trigger"]::after { transform: translateY(25%) rotate(-135deg); }
+.react-aria-DisclosurePanel > * { padding: 0 var(--di-space-2) var(--di-space-4); margin: 0; color: var(--di-color-text-default); }
+
+/* ---------- Breadcrumbs ---------- */
+.react-aria-Breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--di-space-2); list-style: none; margin: 0; padding: 0; font-size: var(--di-font-size-sm); }
+.react-aria-Breadcrumb { display: inline-flex; align-items: center; gap: var(--di-space-2); }
+/* Separator is decorative: the empty alt text keeps screen readers from announcing "slash". */
+.react-aria-Breadcrumb:not(:last-child)::after { content: "/"; content: "/" / ""; color: var(--di-color-text-muted); }
 
 /* ---------- Tooltip ---------- */
 .react-aria-Tooltip {
@@ -1194,6 +1345,260 @@ a:hover { color: var(--di-color-text-link-hover); text-decoration-thickness: 2px
   .react-aria-Radio[data-focus-visible]::before, .react-aria-Switch[data-focus-visible] .indicator { outline-color: Highlight; }
 }
 
+/* Dirigo content components: sections, cards and patterns for websites and service pages.
+   Optional. Load after dist/tokens.css, base.css and components.css; app interfaces that
+   only need controls can skip it. See "Content components" in the README for the markup.
+   Everything uses semantic tokens except the white button and the roadmap headers, which
+   look the same in every theme. */
+
+/* ---------- Surfaces ----------
+   canvas (default), subtle, tint, brand (navy) and blue. The brand and blue values are in
+   tokens/surface.*.json: they swap the semantic tokens, so anything placed on them works.
+   Tint and brand match in the dark theme, so don't put them next to each other. */
+[data-surface] { background: var(--di-color-bg-canvas); color: var(--di-color-text-default); }
+[data-surface="subtle"] { background: var(--di-color-bg-subtle); }
+[data-surface="tint"] { background: var(--di-color-accent-subtle); }
+
+/* ---------- Layout ---------- */
+.di-container { max-width: 75rem; margin: 0 auto; padding: 0 var(--di-space-6); }
+.di-container[data-width="narrow"] { max-width: 54rem; }
+.di-section { padding: 5rem 0; }
+.di-section[data-align="center"] .di-section-head { text-align: center; text-wrap: balance; }
+.di-section[data-align="center"] .di-section-title,
+.di-section[data-align="center"] .di-section-lead { margin-left: auto; margin-right: auto; }
+.di-section-head { margin-bottom: var(--di-space-6); }
+@media (min-width: 60rem) {
+  .di-section[data-layout="aside"] > .di-container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--di-space-8); }
+  .di-section[data-layout="aside"] .di-section-head { margin: 0; }
+}
+.di-eyebrow { margin: 0 0 var(--di-space-2); max-width: none; /* the base paragraph limit would pull it off center */ font-size: 0.9375rem; font-weight: var(--di-font-weight-bold); color: var(--di-color-text-link); }
+.di-section-title { margin: 0; max-width: 46rem; font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); line-height: 1.15; font-weight: var(--di-font-weight-bold); color: var(--di-color-text-default); text-wrap: balance; }
+.di-section-lead { margin: var(--di-space-4) 0 0; max-width: 42rem; font-size: 1.125rem; color: var(--di-color-text-brand); }
+.di-prose { max-width: 42rem; font-size: 1.125rem; line-height: 1.65; color: var(--di-color-text-brand); }
+.di-prose > :last-child { margin-bottom: 0; }
+.di-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--di-space-6) var(--di-space-8); }
+.di-split[data-align="center"] { align-items: center; }
+.di-split .di-section-head { margin-bottom: var(--di-space-4); }
+.di-item-title { margin: 0 0 var(--di-space-1); font-size: 1.1875rem; line-height: 1.3; font-weight: var(--di-font-weight-bold); color: var(--di-color-text-default); }
+.di-item-title + p { margin: 0; color: var(--di-color-text-brand); }
+
+/* ---------- Button links ---------- */
+.di-actions { display: flex; flex-wrap: wrap; gap: var(--di-space-3); }
+.di-actions[data-align="center"] { justify-content: center; }
+.di-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
+  min-height: 3.375rem; padding: var(--di-space-2) 1.625rem;
+  font-weight: var(--di-font-weight-bold); line-height: 1.25; text-align: center; text-decoration: none;
+  border: 2px solid transparent; /* becomes visible in forced colors */
+  border-radius: var(--di-radius-md);
+}
+.di-btn[data-size="sm"] { min-height: var(--di-size-target-min); padding: var(--di-space-1) var(--di-space-4); font-size: 0.9375rem; }
+.di-btn[data-variant="gold"], .di-btn[data-variant="gold"]:hover { background: var(--di-color-highlight-default); color: var(--di-color-highlight-on); }
+.di-btn[data-variant="gold"][data-hovered] { background: var(--di-color-highlight-hover); }
+.di-btn[data-variant="gold"][data-pressed] { background: var(--di-color-highlight-pressed); }
+.di-btn[data-variant="outline"], .di-btn[data-variant="outline"]:hover { background: var(--di-color-bg-surface); color: var(--di-color-text-default); border-color: var(--di-color-border-default); }
+.di-btn[data-variant="outline"][data-hovered] { background: var(--di-color-bg-subtle); border-color: var(--di-color-border-strong); }
+.di-btn[data-variant="white"], .di-btn[data-variant="white"]:hover { background: var(--di-color-gray-0); color: var(--di-color-highlight-on); }
+.di-btn[data-variant="white"][data-hovered] { background: var(--di-color-blue-20); }
+.di-btn[data-hovered] { text-decoration: underline; }
+
+/* ---------- Icon tile ---------- */
+.di-icon-tile { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: var(--di-radius-lg); background: var(--di-color-info-bg); color: var(--di-color-info-fg); }
+.di-icon-tile[data-tone="success"] { background: var(--di-color-success-bg); color: var(--di-color-success-fg); }
+.di-icon-tile[data-tone="warning"] { background: var(--di-color-warning-bg); color: var(--di-color-warning-fg); }
+.di-icon-tile[data-tone="gold"] { background: var(--di-color-highlight-default); color: var(--di-color-highlight-on); }
+
+/* ---------- Hero ---------- */
+.di-hero { position: relative; background: var(--di-color-accent-subtle); color: var(--di-color-text-default); padding: 2.5rem 0 4rem; }
+.di-hero[data-wave] { padding-bottom: 7rem; }
+.di-hero .react-aria-Breadcrumbs { margin-bottom: var(--di-space-5); }
+.di-hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--di-space-6) var(--di-space-7); }
+.di-hero-copy { flex: 1 1 28rem; min-width: 0; }
+.di-hero-title { margin: 0 0 var(--di-space-5); font-size: clamp(2.125rem, 1.3rem + 2.8vw, 3.25rem); line-height: 1.08; letter-spacing: -0.02em; font-weight: var(--di-font-weight-bold); color: var(--di-color-text-default); text-wrap: balance; }
+.di-hero-lead { margin: 0 0 var(--di-space-6); max-width: 36rem; font-size: 1.1875rem; line-height: 1.6; color: var(--di-color-text-brand); }
+.di-hero-image { flex: 1 1 22rem; min-width: 0; width: 100%; max-width: 34rem; height: auto; }
+.di-hero-image[data-framed] { border-radius: var(--di-radius-2xl); box-shadow: var(--di-shadow-card); }
+.di-hero-wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: 70px; fill: var(--di-color-bg-canvas); }
+
+.di-cta-note { margin: var(--di-space-4) auto 0; text-align: center; font-size: var(--di-font-size-sm); color: var(--di-color-text-muted); }
+
+/* ---------- On this page ---------- */
+.di-onpage-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--di-space-1) var(--di-space-5); }
+.di-onpage-label { margin: 0; font-weight: var(--di-font-weight-bold); }
+.di-onpage ul { display: flex; flex-wrap: wrap; gap: 0 var(--di-space-5); list-style: none; margin: 0; padding: 0; }
+.di-onpage a { display: inline-flex; align-items: center; min-height: var(--di-size-target-min); }
+
+/* ---------- Cards ---------- */
+.di-card-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--di-card-min, 16rem)), 1fr)); gap: 1.25rem; }
+.di-card {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--di-color-bg-surface); color: var(--di-color-text-default);
+  border: 1px solid var(--di-color-border-card); border-radius: var(--di-radius-xl);
+}
+.di-card[data-variant="raised"] { box-shadow: var(--di-shadow-card); }
+.di-card[data-variant="tint"] { background: var(--di-color-accent-subtle); border-color: transparent; }
+.di-card-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.di-card-body { flex: 1; display: flex; flex-direction: column; gap: var(--di-space-4); padding: 1.75rem; }
+.di-card-text { flex: 1; display: flex; flex-direction: column; gap: var(--di-space-2); }
+.di-card-text > p { margin: 0; color: var(--di-color-text-brand); }
+.di-card-title { margin: 0; font-size: 1.25rem; line-height: 1.3; font-weight: var(--di-font-weight-bold); color: var(--di-color-text-default); }
+.di-card-text > .di-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--di-space-2); font-size: var(--di-font-size-sm); color: var(--di-color-text-muted); }
+.di-card-footer { margin-top: auto; padding-top: var(--di-space-3); }
+.di-card[data-layout="row"] .di-card-body { flex-direction: row; }
+
+/* Whole-card link: the title link stretches over the card, and the card shows its focus. */
+.di-card-link { color: inherit; text-decoration: underline; text-decoration-color: var(--di-color-text-link); text-underline-offset: 0.2em; }
+.di-card-link:hover { color: inherit; }
+.di-card-link::after { content: ""; position: absolute; inset: 0; }
+.di-card-link:focus-visible { outline: none; }
+.di-card[data-link] { transition: border-color var(--di-motion-duration-fast), box-shadow var(--di-motion-duration-fast); }
+.di-card[data-link]:hover { border-color: var(--di-color-text-link); box-shadow: var(--di-shadow-card); }
+.di-card[data-link]:hover .di-card-link { text-decoration-thickness: 2px; }
+.di-card:has(.di-card-link:focus-visible) { outline: var(--di-size-focus-width) solid var(--di-color-focus-ring); outline-offset: var(--di-size-focus-offset); }
+
+/* ---------- Link grid ---------- */
+.di-link-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--di-space-3); }
+.di-link-tile { display: flex; align-items: center; justify-content: space-between; gap: var(--di-space-3); height: 100%; min-height: 3.5rem; padding: var(--di-space-3) var(--di-space-4); background: var(--di-color-bg-surface); color: var(--di-color-text-link); border: 1px solid var(--di-color-border-card); border-radius: var(--di-radius-lg); font-weight: var(--di-font-weight-semibold); text-decoration: none; }
+.di-link-tile > :first-child { text-decoration: underline; text-underline-offset: 0.2em; }
+.di-link-tile[data-hovered] { border-color: var(--di-color-text-link); }
+
+/* ---------- Choice cards ---------- */
+.di-choices > .di-choices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--di-space-3); margin-top: var(--di-space-2); }
+.di-choice { align-items: flex-start; padding: var(--di-space-4) 1.25rem; background: var(--di-color-bg-surface); border: 1px solid var(--di-color-border-default); border-radius: var(--di-radius-lg); cursor: pointer; }
+.di-choice[data-hovered] { border-color: var(--di-color-border-strong); }
+.di-choice[data-selected] { background: var(--di-color-accent-subtle); border-color: var(--di-color-accent-default); box-shadow: inset 0 0 0 1px var(--di-color-accent-default); }
+.di-choice::before, .di-choice .checkbox { margin-top: 0.125rem; }
+.di-choice-text, .di-choice-desc, .di-choice-title { display: block; }
+.di-choice-title { font-weight: var(--di-font-weight-bold); }
+.di-choice-desc { margin-top: var(--di-space-1); font-size: 0.9375rem; color: var(--di-color-text-brand); }
+
+/* ---------- Key facts ---------- */
+.di-facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--di-space-5); }
+.di-facts > div { padding-left: var(--di-space-4); border-left: 4px solid var(--di-color-highlight-default); }
+.di-facts dt { font-size: var(--di-font-size-sm); color: var(--di-color-text-muted); }
+.di-facts dd { margin: 0; font-size: 1.1875rem; line-height: 1.35; font-weight: var(--di-font-weight-bold); }
+
+/* ---------- Checklist ---------- */
+.di-checklist { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: var(--di-space-4) var(--di-space-6); }
+.di-checklist[data-columns="2"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.di-checklist li { display: flex; gap: var(--di-space-3); align-items: flex-start; font-size: 1.0625rem; }
+.di-check { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.625rem; height: 1.625rem; border-radius: 50%; background: var(--di-color-success-solid); color: var(--di-color-success-on-solid); }
+.di-check svg { stroke-width: 3; }
+
+/* ---------- Steps ---------- */
+.di-steps { list-style: none; margin: 0; padding: 0; }
+.di-steps > li { position: relative; display: flex; gap: 1.25rem; padding-bottom: var(--di-space-6); }
+.di-steps > li:last-child { padding-bottom: 0; }
+.di-steps > li:not(:last-child)::before { content: ""; position: absolute; left: 1.25rem; top: 3rem; bottom: 0.25rem; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--di-color-info-border); opacity: 0.4; }
+.di-step-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; font-weight: var(--di-font-weight-bold); background: var(--di-color-highlight-default); color: var(--di-color-highlight-on); }
+.di-step-body { padding-top: 0.375rem; }
+@media (min-width: 60rem) {
+  .di-steps[data-layout="row"] { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .di-steps[data-layout="row"] > li { flex-direction: column; gap: var(--di-space-3); padding: 0; }
+  .di-steps[data-layout="row"] > li:not(:last-child)::before { left: 3.25rem; right: -0.5rem; top: 1.25rem; bottom: auto; width: auto; height: 3px; margin: -1.5px 0 0; }
+}
+
+/* ---------- Build-up ---------- */
+.di-buildup { display: grid; gap: 2.25rem; }
+.di-buildup-inputs { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.25rem; }
+.di-buildup-inputs > li, .di-buildup-outcome { position: relative; padding: 1.5rem; background: var(--di-color-bg-surface); border: 1px solid var(--di-color-border-card); border-radius: var(--di-radius-xl); }
+.di-buildup-inputs .di-icon-tile { margin-bottom: var(--di-space-3); }
+.di-buildup-outcome { display: flex; gap: var(--di-space-4); }
+.di-buildup-outcome[data-final] { background: var(--di-color-accent-subtle); border: 2px solid var(--di-color-accent-default); }
+.di-buildup .di-chips { margin-top: var(--di-space-3); }
+/* Connectors sit in the gaps. The empty alt text keeps them out of speech. */
+.di-buildup-inputs > li:not(:first-child)::before, .di-buildup-outcome::before {
+  position: absolute; left: 50%; bottom: 100%; width: 2.25rem; height: 2.25rem; margin-left: -1.125rem;
+  display: grid; place-items: center; font-size: 1.625rem; line-height: 1; font-weight: var(--di-font-weight-bold); color: var(--di-color-text-link);
+}
+.di-buildup-inputs > li:not(:first-child)::before { content: "+"; content: "+" / ""; }
+.di-buildup-outcome::before { content: "\2193"; content: "\2193" / ""; }
+@media (min-width: 52rem) {
+  .di-buildup-inputs { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .di-buildup-inputs > li:not(:first-child)::before { left: auto; right: 100%; bottom: 50%; margin: 0 0 -1.125rem; }
+}
+
+/* ---------- Chips ---------- */
+.di-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--di-space-2); }
+.di-chips li { padding: 0.125rem var(--di-space-3); font-size: var(--di-font-size-sm); font-weight: var(--di-font-weight-semibold); color: var(--di-color-text-default); background: var(--di-color-bg-surface); border: 1px solid var(--di-color-border-default); border-radius: var(--di-radius-full); }
+
+/* ---------- Roadmap ---------- */
+.di-roadmap { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; }
+.di-roadmap > li { overflow: hidden; background: var(--di-color-bg-surface); border: 1px solid var(--di-color-border-card); border-radius: var(--di-radius-xl); }
+.di-roadmap-head { padding: 1.25rem 1.5rem; background: var(--di-color-highlight-default); }
+.di-roadmap-head .di-item-title, .di-roadmap-head p { color: var(--di-color-highlight-on); }
+.di-roadmap > [data-phase="2"] .di-roadmap-head { background: var(--di-color-blue-20); }
+.di-roadmap > [data-phase="3"] .di-roadmap-head { background: var(--di-color-blue-80); }
+.di-roadmap > [data-phase="3"] .di-roadmap-head :is(.di-item-title, p) { color: var(--di-color-gray-0); }
+.di-roadmap ul { list-style: none; margin: 0; padding: 0 1.5rem; }
+.di-roadmap ul li { padding: var(--di-space-4) 0; }
+.di-roadmap ul li + li { border-top: 1px solid var(--di-color-border-card); }
+.di-roadmap ul strong, .di-roadmap ul span { display: block; }
+.di-roadmap ul span { font-size: var(--di-font-size-sm); color: var(--di-color-text-muted); }
+
+/* ---------- Testimonial ---------- */
+.di-testimonial { margin: 0; display: flex; flex-direction: column; gap: var(--di-space-5); padding: 2rem; background: var(--di-color-bg-surface); color: var(--di-color-text-default); border: 1px solid var(--di-color-border-card); border-radius: var(--di-radius-xl); }
+.di-testimonial blockquote { margin: 0; font-size: 1.125rem; line-height: 1.6; }
+.di-testimonial blockquote p { margin: 0; }
+.di-testimonial blockquote::before { content: "\201C"; content: "\201C" / ""; display: block; height: 0.65em; font-size: 3.5rem; line-height: 1; font-weight: var(--di-font-weight-bold); color: var(--di-color-text-link); }
+.di-testimonial figcaption { display: flex; gap: var(--di-space-3); align-items: center; margin-top: auto; font-size: 0.9375rem; }
+.di-testimonial figcaption strong, .di-testimonial figcaption strong + span { display: block; }
+.di-testimonial figcaption strong + span { color: var(--di-color-text-muted); }
+.di-testimonial[data-size="lg"] { max-width: 56rem; margin: 0 auto; padding: 0; background: none; border: 0; }
+.di-testimonial[data-size="lg"] blockquote { font-size: clamp(1.125rem, 1rem + 0.7vw, 1.375rem); }
+.di-avatar { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: 50%; font-weight: var(--di-font-weight-bold); background: var(--di-color-highlight-default); color: var(--di-color-highlight-on); }
+
+/* ---------- Callout ---------- */
+.di-callout { display: flex; gap: var(--di-space-4); padding: 1.5rem; background: var(--di-color-accent-subtle); color: var(--di-color-text-default); border-radius: var(--di-radius-xl); }
+.di-callout p { margin: 0; }
+.di-callout > div { align-self: center; }
+
+/* ---------- Comparison table ---------- */
+.di-compare { width: 100%; table-layout: fixed; border-collapse: collapse; color: var(--di-color-text-default); }
+.di-compare caption { padding-bottom: var(--di-space-3); text-align: start; font-weight: var(--di-font-weight-bold); }
+.di-compare :is(th, td) { padding: var(--di-space-4); text-align: start; vertical-align: top; border-bottom: 1px solid var(--di-color-border-default); }
+.di-compare thead th { font-size: 1.125rem; }
+.di-compare thead td { width: 22%; }
+.di-compare [data-highlight] { background: var(--di-color-accent-subtle); }
+.di-compare thead [data-highlight] { box-shadow: inset 0 4px 0 var(--di-color-highlight-default); }
+.di-compare-label { display: none; }
+@media (max-width: 40rem) {
+  .di-compare, .di-compare caption, .di-compare tbody, .di-compare tr, .di-compare tbody :is(th, td) { display: block; width: auto; }
+  .di-compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .di-compare tbody th { border-bottom: 0; padding: var(--di-space-5) 0 var(--di-space-2); font-size: 1.125rem; }
+  .di-compare-label { display: block; font-size: var(--di-font-size-sm); font-weight: var(--di-font-weight-bold); }
+}
+
+/* ---------- Severity ---------- */
+.di-severity { display: inline-flex; align-items: center; gap: var(--di-space-2); padding: 0.125rem var(--di-space-3); font-size: var(--di-font-size-sm); font-weight: var(--di-font-weight-bold); border: 1px solid currentColor; border-radius: var(--di-radius-full); background: var(--di-color-info-bg); color: var(--di-color-info-fg); }
+.di-severity[data-level="2"] { background: var(--di-color-warning-bg); color: var(--di-color-warning-fg); }
+.di-severity[data-level="3"] { background: var(--di-color-danger-bg); color: var(--di-color-danger-fg); }
+.di-severity[data-level="4"] { background: var(--di-color-danger-solid); color: var(--di-color-danger-on-solid); border-color: var(--di-color-danger-solid); }
+
+/* ---------- FAQ ---------- */
+.di-faq { max-width: 54rem; }
+.di-faq-toggle { margin-bottom: var(--di-space-2); color: var(--di-color-text-link); text-decoration: underline; padding: 0 var(--di-space-2); }
+.di-faq .react-aria-DisclosurePanel p { max-width: 44rem; line-height: 1.65; }
+
+@media (max-width: 40rem) {
+  .di-container { padding: 0 var(--di-space-4); }
+  .di-section { padding: 3.5rem 0; }
+  .di-card-body { padding: 1.375rem; }
+  .di-actions[data-align="center"] > .di-btn { width: 100%; }
+}
+
+@media (forced-colors: active) {
+  .di-card, .di-callout, .di-testimonial, .di-check, .di-step-num, .di-avatar, .di-icon-tile, .di-severity { border: 1px solid CanvasText; }
+  .di-choice[data-selected] { border: 3px solid Highlight; }
+  .di-steps > li:not(:last-child)::before { background: CanvasText; }
+}
+
+/* ---------- Panel and spacing helpers ---------- */
+.di-panel { padding: 1.5rem 1.75rem; background: var(--di-color-bg-surface); border: 1px solid var(--di-color-border-card); color: var(--di-color-text-default); border-radius: var(--di-radius-xl); }
+.di-panel ul { margin: var(--di-space-3) 0 0; padding-left: 1.25rem; }
+.di-panel li + li { margin-top: var(--di-space-2); }
+.di-after { margin-top: 1.25rem; }
+
 .wrap{max-width:1280px;margin:0 auto;padding:var(--di-space-6) var(--di-space-5)}
 .strip{border-collapse:separate;border-spacing:4px;width:100%;margin-bottom:var(--di-space-5)}
 .strip th{text-align:start;font-size:var(--di-font-size-sm);white-space:nowrap;padding-right:var(--di-space-2)}
@@ -1237,6 +1642,9 @@ a:hover { color: var(--di-color-text-link-hover); text-decoration-thickness: 2px
 .pg-text{position:absolute;left:28px;top:224px;width:304px;margin:0}
 .pg-table{position:absolute;left:28px;top:308px;width:304px;height:62px;background:repeating-linear-gradient(#0a3d86 0 14px,#fff 14px 16px,#e5e8ec 16px 30px,#fff 30px 32px)}
 .pg-foot{position:absolute;left:28px;top:396px;font-size:11px;color:#444}
+.surface{display:grid;gap:var(--di-space-4);padding:var(--di-space-5);margin-bottom:var(--di-space-4);border-radius:var(--di-radius-lg)}
+.surface>*{margin:0}
+.surface .di-section-title{font-size:var(--di-font-size-xl)}
 .stack{display:grid;gap:var(--di-space-2);margin-top:var(--di-space-4)}
 </style></head><body><a class="di-skip-link" href="#main">Skip to content</a>
 <main id="main" class="wrap"><h1>Dirigo design tokens</h1>
@@ -1320,4 +1728,66 @@ a:hover { color: var(--di-color-text-link-hover); text-decoration-thickness: 2px
 <table class="react-aria-Table"><thead><tr><th class="react-aria-Column" scope="col">File</th><th class="react-aria-Column" scope="col">Status</th></tr></thead><tbody><tr class="react-aria-Row"><td class="react-aria-Cell">minutes.pdf</td><td class="react-aria-Cell"><span class="di-badge" data-tone="success">Passes</span></td></tr><tr class="react-aria-Row" data-selected="true" aria-selected="true"><td class="react-aria-Cell">budget.pdf</td><td class="react-aria-Cell"><span class="di-badge" data-tone="warning">Needs review</span></td></tr><tr class="react-aria-Row"><td class="react-aria-Cell">map.pdf</td><td class="react-aria-Cell"><span class="di-badge" data-tone="danger">Untagged</span></td></tr></tbody></table>
 <div class="stack"><div class="di-notice" data-tone="success"><strong>Saved.</strong> All 14 tags written.</div><div class="di-notice" data-tone="warning"><strong>Warning:</strong> 2 images have no alt text.</div><div class="di-notice" data-tone="danger"><strong>Error:</strong> The file is password protected.</div><div class="di-notice"><strong>Note:</strong> Reading order was detected automatically.</div></div>
 <p style="margin-top:var(--di-space-4)">Body text with a <a href="#t-h">plain link</a> and <span class="react-aria-Tooltip" style="display:inline-block">Tooltip</span></p></section></div>
+<h2>Content components in each theme</h2><p>Sections, cards and patterns from <code>css/content.css</code>. The brand and blue surfaces stay dark in every theme.</p>
+<div class="themes"><section class="demo" data-theme="light" aria-labelledby="ct-light"><h3 id="ct-light">Light</h3><div data-surface="canvas" class="surface"><p class="di-eyebrow">Small label</p><h4 class="di-section-title" id="c-light-canvas">Canvas surface</h4>
+<p class="di-section-lead">Lead text with a <a href="#c-light-canvas">plain link</a>.</p>
+<div class="di-actions"><a class="di-btn" data-variant="gold" href="#c-light-canvas">Main action</a><a class="di-btn" data-variant="outline" href="#c-light-canvas">Second action</a></div>
+<ul class="di-card-grid"><li class="di-card"><div class="di-card-body"><div class="di-card-text"><h5 class="di-card-title">Card</h5><p>Text on a card.</p></div></div></li></ul>
+<ol class="di-steps"><li><span class="di-step-num" aria-hidden="true">1</span><div class="di-step-body"><h5 class="di-item-title">First step</h5><p>What happens.</p></div></li><li><span class="di-step-num" aria-hidden="true">2</span><div class="di-step-body"><h5 class="di-item-title">Second step</h5><p>What happens next.</p></div></li></ol>
+<div class="di-notice" data-tone="success"><strong>Saved.</strong> Status colors work here too.</div></div><div data-surface="tint" class="surface"><p class="di-eyebrow">Small label</p><h4 class="di-section-title" id="c-light-tint">Tint surface</h4>
+<p class="di-section-lead">Lead text with a <a href="#c-light-tint">plain link</a>.</p>
+<div class="di-actions"><a class="di-btn" data-variant="gold" href="#c-light-tint">Main action</a><a class="di-btn" data-variant="outline" href="#c-light-tint">Second action</a></div>
+<ul class="di-card-grid"><li class="di-card"><div class="di-card-body"><div class="di-card-text"><h5 class="di-card-title">Card</h5><p>Text on a card.</p></div></div></li></ul>
+<ol class="di-steps"><li><span class="di-step-num" aria-hidden="true">1</span><div class="di-step-body"><h5 class="di-item-title">First step</h5><p>What happens.</p></div></li><li><span class="di-step-num" aria-hidden="true">2</span><div class="di-step-body"><h5 class="di-item-title">Second step</h5><p>What happens next.</p></div></li></ol>
+<div class="di-notice" data-tone="success"><strong>Saved.</strong> Status colors work here too.</div></div><div data-surface="brand" class="surface"><p class="di-eyebrow">Small label</p><h4 class="di-section-title" id="c-light-brand">Brand surface</h4>
+<p class="di-section-lead">Lead text with a <a href="#c-light-brand">plain link</a>.</p>
+<div class="di-actions"><a class="di-btn" data-variant="gold" href="#c-light-brand">Main action</a><a class="di-btn" data-variant="outline" href="#c-light-brand">Second action</a></div>
+<ul class="di-card-grid"><li class="di-card"><div class="di-card-body"><div class="di-card-text"><h5 class="di-card-title">Card</h5><p>Text on a card.</p></div></div></li></ul>
+<ol class="di-steps"><li><span class="di-step-num" aria-hidden="true">1</span><div class="di-step-body"><h5 class="di-item-title">First step</h5><p>What happens.</p></div></li><li><span class="di-step-num" aria-hidden="true">2</span><div class="di-step-body"><h5 class="di-item-title">Second step</h5><p>What happens next.</p></div></li></ol>
+<div class="di-notice" data-tone="success"><strong>Saved.</strong> Status colors work here too.</div></div><div data-surface="blue" class="surface"><p class="di-eyebrow">Small label</p><h4 class="di-section-title" id="c-light-blue">Blue surface</h4>
+<p class="di-section-lead">Lead text with a <a href="#c-light-blue">plain link</a>.</p>
+<div class="di-actions"><a class="di-btn" data-variant="gold" href="#c-light-blue">Main action</a><a class="di-btn" data-variant="outline" href="#c-light-blue">Second action</a></div>
+<ul class="di-card-grid"><li class="di-card"><div class="di-card-body"><div class="di-card-text"><h5 class="di-card-title">Card</h5><p>Text on a card.</p></div></div></li></ul>
+<ol class="di-steps"><li><span class="di-step-num" aria-hidden="true">1</span><div class="di-step-body"><h5 class="di-item-title">First step</h5><p>What happens.</p></div></li><li><span class="di-step-num" aria-hidden="true">2</span><div class="di-step-body"><h5 class="di-item-title">Second step</h5><p>What happens next.</p></div></li></ol>
+<div class="di-notice" data-tone="success"><strong>Saved.</strong> Status colors work here too.</div></div></section><section class="demo" data-theme="dark" aria-labelledby="ct-dark"><h3 id="ct-dark">Dark</h3><div data-surface="canvas" class="surface"><p class="di-eyebrow">Small label</p><h4 class="di-section-title" id="c-dark-canvas">Canvas surface</h4>
+<p class="di-section-lead">Lead text with a <a href="#c-dark-canvas">plain link</a>.</p>
+<div class="di-actions"><a class="di-btn" data-variant="gold" href="#c-dark-canvas">Main action</a><a class="di-btn" data-variant="outline" href="#c-dark-canvas">Second action</a></div>
+<ul class="di-card-grid"><li class="di-card"><div class="di-card-body"><div class="di-card-text"><h5 class="di-card-title">Card</h5><p>Text on a card.</p></div></div></li></ul>
+<ol class="di-steps"><li><span class="di-step-num" aria-hidden="true">1</span><div class="di-step-body"><h5 class="di-item-title">First step</h5><p>What happens.</p></div></li><li><span class="di-step-num" aria-hidden="true">2</span><div class="di-step-body"><h5 class="di-item-title">Second step</h5><p>What happens next.</p></div></li></ol>
+<div class="di-notice" data-tone="success"><strong>Saved.</strong> Status colors work here too.</div></div><div data-surface="tint" class="surface"><p class="di-eyebrow">Small label</p><h4 class="di-section-title" id="c-dark-tint">Tint surface</h4>
+<p class="di-section-lead">Lead text with a <a href="#c-dark-tint">plain link</a>.</p>
+<div class="di-actions"><a class="di-btn" data-variant="gold" href="#c-dark-tint">Main action</a><a class="di-btn" data-variant="outline" href="#c-dark-tint">Second action</a></div>
+<ul class="di-card-grid"><li class="di-card"><div class="di-card-body"><div class="di-card-text"><h5 class="di-card-title">Card</h5><p>Text on a card.</p></div></div></li></ul>
+<ol class="di-steps"><li><span class="di-step-num" aria-hidden="true">1</span><div class="di-step-body"><h5 class="di-item-title">First step</h5><p>What happens.</p></div></li><li><span class="di-step-num" aria-hidden="true">2</span><div class="di-step-body"><h5 class="di-item-title">Second step</h5><p>What happens next.</p></div></li></ol>
+<div class="di-notice" data-tone="success"><strong>Saved.</strong> Status colors work here too.</div></div><div data-surface="brand" class="surface"><p class="di-eyebrow">Small label</p><h4 class="di-section-title" id="c-dark-brand">Brand surface</h4>
+<p class="di-section-lead">Lead text with a <a href="#c-dark-brand">plain link</a>.</p>
+<div class="di-actions"><a class="di-btn" data-variant="gold" href="#c-dark-brand">Main action</a><a class="di-btn" data-variant="outline" href="#c-dark-brand">Second action</a></div>
+<ul class="di-card-grid"><li class="di-card"><div class="di-card-body"><div class="di-card-text"><h5 class="di-card-title">Card</h5><p>Text on a card.</p></div></div></li></ul>
+<ol class="di-steps"><li><span class="di-step-num" aria-hidden="true">1</span><div class="di-step-body"><h5 class="di-item-title">First step</h5><p>What happens.</p></div></li><li><span class="di-step-num" aria-hidden="true">2</span><div class="di-step-body"><h5 class="di-item-title">Second step</h5><p>What happens next.</p></div></li></ol>
+<div class="di-notice" data-tone="success"><strong>Saved.</strong> Status colors work here too.</div></div><div data-surface="blue" class="surface"><p class="di-eyebrow">Small label</p><h4 class="di-section-title" id="c-dark-blue">Blue surface</h4>
+<p class="di-section-lead">Lead text with a <a href="#c-dark-blue">plain link</a>.</p>
+<div class="di-actions"><a class="di-btn" data-variant="gold" href="#c-dark-blue">Main action</a><a class="di-btn" data-variant="outline" href="#c-dark-blue">Second action</a></div>
+<ul class="di-card-grid"><li class="di-card"><div class="di-card-body"><div class="di-card-text"><h5 class="di-card-title">Card</h5><p>Text on a card.</p></div></div></li></ul>
+<ol class="di-steps"><li><span class="di-step-num" aria-hidden="true">1</span><div class="di-step-body"><h5 class="di-item-title">First step</h5><p>What happens.</p></div></li><li><span class="di-step-num" aria-hidden="true">2</span><div class="di-step-body"><h5 class="di-item-title">Second step</h5><p>What happens next.</p></div></li></ol>
+<div class="di-notice" data-tone="success"><strong>Saved.</strong> Status colors work here too.</div></div></section><section class="demo" data-theme="high-contrast" aria-labelledby="ct-high-contrast"><h3 id="ct-high-contrast">High contrast</h3><div data-surface="canvas" class="surface"><p class="di-eyebrow">Small label</p><h4 class="di-section-title" id="c-high-contrast-canvas">Canvas surface</h4>
+<p class="di-section-lead">Lead text with a <a href="#c-high-contrast-canvas">plain link</a>.</p>
+<div class="di-actions"><a class="di-btn" data-variant="gold" href="#c-high-contrast-canvas">Main action</a><a class="di-btn" data-variant="outline" href="#c-high-contrast-canvas">Second action</a></div>
+<ul class="di-card-grid"><li class="di-card"><div class="di-card-body"><div class="di-card-text"><h5 class="di-card-title">Card</h5><p>Text on a card.</p></div></div></li></ul>
+<ol class="di-steps"><li><span class="di-step-num" aria-hidden="true">1</span><div class="di-step-body"><h5 class="di-item-title">First step</h5><p>What happens.</p></div></li><li><span class="di-step-num" aria-hidden="true">2</span><div class="di-step-body"><h5 class="di-item-title">Second step</h5><p>What happens next.</p></div></li></ol>
+<div class="di-notice" data-tone="success"><strong>Saved.</strong> Status colors work here too.</div></div><div data-surface="tint" class="surface"><p class="di-eyebrow">Small label</p><h4 class="di-section-title" id="c-high-contrast-tint">Tint surface</h4>
+<p class="di-section-lead">Lead text with a <a href="#c-high-contrast-tint">plain link</a>.</p>
+<div class="di-actions"><a class="di-btn" data-variant="gold" href="#c-high-contrast-tint">Main action</a><a class="di-btn" data-variant="outline" href="#c-high-contrast-tint">Second action</a></div>
+<ul class="di-card-grid"><li class="di-card"><div class="di-card-body"><div class="di-card-text"><h5 class="di-card-title">Card</h5><p>Text on a card.</p></div></div></li></ul>
+<ol class="di-steps"><li><span class="di-step-num" aria-hidden="true">1</span><div class="di-step-body"><h5 class="di-item-title">First step</h5><p>What happens.</p></div></li><li><span class="di-step-num" aria-hidden="true">2</span><div class="di-step-body"><h5 class="di-item-title">Second step</h5><p>What happens next.</p></div></li></ol>
+<div class="di-notice" data-tone="success"><strong>Saved.</strong> Status colors work here too.</div></div><div data-surface="brand" class="surface"><p class="di-eyebrow">Small label</p><h4 class="di-section-title" id="c-high-contrast-brand">Brand surface</h4>
+<p class="di-section-lead">Lead text with a <a href="#c-high-contrast-brand">plain link</a>.</p>
+<div class="di-actions"><a class="di-btn" data-variant="gold" href="#c-high-contrast-brand">Main action</a><a class="di-btn" data-variant="outline" href="#c-high-contrast-brand">Second action</a></div>
+<ul class="di-card-grid"><li class="di-card"><div class="di-card-body"><div class="di-card-text"><h5 class="di-card-title">Card</h5><p>Text on a card.</p></div></div></li></ul>
+<ol class="di-steps"><li><span class="di-step-num" aria-hidden="true">1</span><div class="di-step-body"><h5 class="di-item-title">First step</h5><p>What happens.</p></div></li><li><span class="di-step-num" aria-hidden="true">2</span><div class="di-step-body"><h5 class="di-item-title">Second step</h5><p>What happens next.</p></div></li></ol>
+<div class="di-notice" data-tone="success"><strong>Saved.</strong> Status colors work here too.</div></div><div data-surface="blue" class="surface"><p class="di-eyebrow">Small label</p><h4 class="di-section-title" id="c-high-contrast-blue">Blue surface</h4>
+<p class="di-section-lead">Lead text with a <a href="#c-high-contrast-blue">plain link</a>.</p>
+<div class="di-actions"><a class="di-btn" data-variant="gold" href="#c-high-contrast-blue">Main action</a><a class="di-btn" data-variant="outline" href="#c-high-contrast-blue">Second action</a></div>
+<ul class="di-card-grid"><li class="di-card"><div class="di-card-body"><div class="di-card-text"><h5 class="di-card-title">Card</h5><p>Text on a card.</p></div></div></li></ul>
+<ol class="di-steps"><li><span class="di-step-num" aria-hidden="true">1</span><div class="di-step-body"><h5 class="di-item-title">First step</h5><p>What happens.</p></div></li><li><span class="di-step-num" aria-hidden="true">2</span><div class="di-step-body"><h5 class="di-item-title">Second step</h5><p>What happens next.</p></div></li></ol>
+<div class="di-notice" data-tone="success"><strong>Saved.</strong> Status colors work here too.</div></div></section></div>
 </main></body></html>
