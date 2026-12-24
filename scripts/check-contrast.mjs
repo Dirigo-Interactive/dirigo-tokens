@@ -2,7 +2,7 @@
 // Text pairs: 4.5:1 (SC 1.4.3). UI pairs: 3:1 (SC 1.4.11).
 // High-contrast theme is held to 7:1 text (SC 1.4.6) and 4.5:1 UI.
 // Halo: overlay strokes on PDF pages sit between a light and dark halo; the stroke needs 3:1 against each.
-import { THEMES, load, resolve, contrast } from "./lib.mjs";
+import { THEMES, SURFACES, load, get, resolve, contrast } from "./lib.mjs";
 
 // Translucent colors (8-digit hex) are composited onto `over` before measuring.
 function composite(top, under) {
@@ -39,6 +39,21 @@ for (const theme of THEMES) {
     const ok = ratio >= need;
     if (!ok) failures++;
     rows.push(`${ok ? "pass" : "FAIL"}  ${ratio.toFixed(2).padStart(5)} / ${need}  ${p.fg} (${fg}) on ${p.bg} (${bg})`);
+  }
+  // Inside a surface, recheck every pair where the surface changes at least one color.
+  for (const [surface, files] of Object.entries(SURFACES)) {
+    const layers = files.map((f) => load(f)).reverse();
+    const changed = (v) => !v.startsWith("#") && layers.some((l) => get(l, `color.${v}`));
+    const look = (v) => (v.startsWith("#") ? v : resolve(`{color.${v}}`, [...layers, tree, primitives]));
+    for (const p of pairs) {
+      if (p.surfaces === false || p.over || !(changed(p.fg) || changed(p.bg))) continue;
+      const fg = look(p.fg), bg = look(p.bg);
+      const ratio = contrast(fg, bg);
+      const need = min[p.kind];
+      const ok = ratio >= need;
+      if (!ok) failures++;
+      rows.push(`${ok ? "pass" : "FAIL"}  ${ratio.toFixed(2).padStart(5)} / ${need}  [${surface}] ${p.fg} (${fg}) on ${p.bg} (${bg})`);
+    }
   }
   // The light/dark halo pair must give 3:1 against any page content.
   const hl = resolve("{color.focus.haloLight}", [tree, primitives]);

@@ -18,6 +18,7 @@
   "color.border.default": "#92979e",
   "color.border.subtle": "#3c4047",
   "color.border.strong": "#e5e8ec",
+  "color.border.card": "#0a3d86",
   "color.accent.default": "#84b5ff",
   "color.accent.hover": "#b4d2ff",
   "color.accent.pressed": "#dae9ff",
@@ -49,6 +50,9 @@
   "color.info.solid": "#84b5ff",
   "color.info.onSolid": "#13171c",
   "color.highlight.default": "#fcb700",
+  "color.highlight.hover": "#fbc958",
+  "color.highlight.pressed": "#e7a900",
+  "color.highlight.on": "#041632",
   "color.disabled.bg": "#3c4047",
   "color.disabled.fg": "#afb4bb",
   "color.disabled.border": "#575c62",
@@ -81,5 +85,9 @@
   "color.search.current": "#fc9c53b3",
   "color.search.currentStroke": "#c05b03",
   "color.selection.page": "#3c77d159",
+  "color.band.brand": "#002253",
+  "color.band.brandRaised": "#0a3d86",
+  "color.band.blue": "#1d59b0",
+  "color.band.blueRaised": "#0a3d86",
   "overlay.fillMix": "22%"
 }

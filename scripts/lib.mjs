@@ -6,6 +6,9 @@ import { dirname, join } from "node:path";
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const THEMES = ["light", "dark", "high-contrast"];
 
+// Dark bands that override the theme for whatever is on them. blue builds on brand.
+export const SURFACES = { brand: ["surface.brand.json"], blue: ["surface.brand.json", "surface.blue.json"] };
+
 export const load = (name) =>
   JSON.parse(readFileSync(join(root, "tokens", name), "utf8"));
 

@@ -16,11 +16,13 @@ Capacitor, so one stylesheet covers all three.
 |---|---|
 | `tokens/primitives.json` | Raw palette, type, spacing, radius, sizes, motion (W3C design tokens format) |
 | `tokens/theme.light.json`, `theme.dark.json`, `theme.high-contrast.json` | Semantic tokens. Same names in every theme, pointing at different primitives |
+| `tokens/surface.brand.json`, `surface.blue.json` | Overrides for the dark navy and blue bands, applied inside `[data-surface]` in every theme |
 | `tokens/contrast-pairs.json` | Every foreground and background pairing the components use, checked on each build |
 | `scripts/build.mjs` | Builds `dist/tokens.css` and resolved JSON per theme. No dependencies |
 | `scripts/check-contrast.mjs` | Fails if any pair misses WCAG contrast in any theme |
 | `css/base.css` | Fonts, body type, links, focus fallback, skip link, reduced motion, forced colors |
 | `css/components.css` | Styles for React Aria Components, keyed to their data attributes |
+| `css/content.css` | Optional. Sections, cards and patterns for websites and service pages |
 | `fonts/` | Open Sans (OFL), the same files as the print collateral system |
 | `preview.html` | Contrast table, palette, overlays on a sample PDF page, and components in all three themes. Rebuilt by `npm run build` |
 | `dist/contrast-table.json` | The contrast table's numbers: lowest ratio and rating for every pair of steps |
@@ -67,6 +69,35 @@ Checkbox and Switch need a small inner element, as in the React Aria docs:
 
 <Switch><div className="indicator" />Auto-save</Switch>
 ```
+
+## Content components
+
+`css/content.css` styles page content rather than app controls, so it's a separate file.
+Load it after `components.css`:
+
+```js
+import "dirigo-tokens/css/content.css";
+```
+
+This package is CSS only. React wrappers that produce the right markup, with live examples and
+guidance, are in the `dirigo-react-aria-demo` repo (`src/ui/` and `patterns.html`).
+
+| Class | Use it for |
+|---|---|
+| `.di-hero`, `.di-section`, `.di-container`, `.di-split`, `.di-prose` | Page structure. Set `data-surface`, `data-align="center"` or `data-layout="aside"` on a section |
+| `.di-btn`, `.di-actions` | Links that look like buttons: `data-variant="gold"`, `"outline"` or `"white"` |
+| `.di-card`, `.di-card-grid` | Cards: `data-variant="outline"`, `"raised"`, `"tint"` or `"brand"` (add `data-surface="brand"` too). Add `data-link` and a `.di-card-link` title for a whole-card link |
+| `.di-choices`, `.di-choice` | Radio and checkbox options shown as cards |
+| `.di-link-grid`, `.di-onpage` | Related links and jump links |
+| `.di-facts`, `.di-checklist`, `.di-steps`, `.di-buildup`, `.di-roadmap`, `.di-compare` | Explaining a service |
+| `.di-testimonial`, `.di-callout`, `.di-panel`, `.di-faq`, `.di-severity`, `.di-chips` | Proof and detail |
+
+### Surfaces
+
+Set `data-surface` to `canvas`, `subtle`, `tint`, `brand` (navy) or `blue`. Brand and blue stay
+dark in every theme and replace the semantic tokens for whatever is inside, so cards, links,
+form controls and notices work on them without special variants. The contrast check covers
+every pair again on both bands. Set overlays such as dialogs outside a band, not in it.
 
 ## Overlays on PDF pages
 
@@ -120,6 +151,7 @@ from 44px to 32px tall. Keep at least 24px between targets (WCAG 2.5.8).
 * UI pairs (borders, focus ring, control boundaries): 3:1 in light and dark, 4.5:1 in high contrast.
 * Halo pairs: overlay strokes need 3:1 against both halos, and the halo pair needs 3:1 against
   sample page colors (white, mid gray, black, navy, yellow, green).
+* Brand and blue surfaces: the same pairs and thresholds, in all three themes.
 * Disabled states are not checked (WCAG exempts them) but are kept readable.
 
 If you add a component that puts text on a new background, add the pair to
